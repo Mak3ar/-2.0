@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Document Template</title>
+  <style>
+    p {
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <p>Hello, world!</p>
+  <script>
+    console.log(document.querySelector('p').textContent);
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний кликер</title>
+<style>
+* { box-sizing: border-box; user-select: none; }
+body { margin:0; min-height:100vh; font-family:Georgia,serif; background:#0a0d1a; color:#f0e6c8; overflow-x:hidden;
+  background-image: radial-gradient(circle at 15% 20%, #2a3a6e 0 8%, transparent 9%), radial-gradient(circle at 85% 80%, #4a2a5e 0 10%, transparent 11%); }
+#snow { position:fixed; inset:0; z-index:40; pointer-events:none; }
+.garland { position:fixed; top:0; left:0; right:0; height:34px; z-index:30; display:flex; align-items:center; justify-content:center; gap:14px; padding-top:8px; }
+.bulb { width:16px; height:22px; border-radius:50% 50% 40% 40%; box-shadow:0 0 12px rgba(255,255,255,0.35); animation:blink 2.6s ease-in-out infinite; }
+.bulb:nth-child(1){background:#ff5b4a;animation-delay:0s} .bulb:nth-child(2){background:#ffd23f;animation-delay:.35s}
+.bulb:nth-child(3){background:#3fd68a;animation-delay:.7s} .bulb:nth-child(4){background:#4ac3ff;animation-delay:1.05s}
+.bulb:nth-child(5){background:#ff7fc2;animation-delay:1.4s} .bulb:nth-child(6){background:#b06bff;animation-delay:1.75s}
+@keyframes blink { 0%,100%{opacity:.35;transform:translateY(0)} 50%{opacity:1;transform:translateY(-4px)} }
+.wrap { position:relative; z-index:5; max-width:560px; margin:56px auto; padding:30px 28px 36px; text-align:center;
+  background:linear-gradient(160deg,#1d2440,#141a33); border:1px solid rgba(240,230,200,0.22); border-radius:26px; box-shadow:0 26px 66px rgba(0,0,0,0.55); }
+h1 { font-size:34px; margin:0 0 2px; letter-spacing:2px; background:linear-gradient(120deg,#ffd23f,#d8a44c); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.cap { font-size:13px; letter-spacing:4px; text-transform:uppercase; color:#d8a44c; margin:0 0 8px; font-family:system-ui,sans-serif; }
+#nyTimer { font-family:system-ui,sans-serif; font-size:15px; font-weight:700; color:#ffd23f; text-shadow:0 0 14px rgba(255,210,63,0.55); margin-bottom:10px; }
+.head-row { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+.tabs { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+.tab { font-family:system-ui,sans-serif; font-size:15px; font-weight:600; padding:9px 16px; border-radius:999px; cursor:pointer;
+  background:rgba(255,255,255,0.06); color:#b8b0c8; border:1px solid rgba(240,230,200,0.18); transition:background .2s,color .2s; }
+.tab.active { background:rgba(255,210,63,0.16); color:#ffd23f; border-color:rgba(255,210,63,0.5); }
+.tab.premtab.active { background:rgba(255,210,63,0.28); border-color:#ffd23f; }
+#soundBtn { font-size:20px; cursor:pointer; background:rgba(255,255,255,0.06); border:1px solid rgba(240,230,200,0.18); border-radius:999px; width:42px; height:42px; line-height:1; color:#b8b0c8; }
+#soundBtn:hover { background:rgba(255,210,63,0.12); }
+#score { font-size:52px; font-weight:700; color:#7fd8ff; line-height:1.15; text-shadow:0 0 26px rgba(127,216,255,0.45); font-family:system-ui,sans-serif; }
+#perSec { color:#b8b0c8; font-family:system-ui,sans-serif; font-size:15px; margin-top:4px; }
+#boostLine { margin-top:6px; font-family:system-ui,sans-serif; font-size:15px; font-weight:700; color:#ffd23f; text-shadow:0 0 14px rgba(255,210,63,0.6); display:none; }
+#comboLine { margin-top:4px; font-family:system-ui,sans-serif; font-size:15px; font-weight:700; color:#ff7fc2; display:none; }
+#santaLine { margin-top:4px; font-family:system-ui,sans-serif; font-size:14px; font-weight:600; color:#7fd8a0; display:none; }
+.room-line, .stars-line { margin-top:8px; font-family:system-ui,sans-serif; font-size:13px; color:#ffd23f; }
+.gift-zone { margin:26px 0 10px; }
+#gift { font-size:110px; line-height:1; cursor:pointer; display:inline-block; filter:drop-shadow(0 10px 26px rgba(0,0,0,0.55)); transition:transform .08s; animation:sway 3s ease-in-out infinite; }
+#gift:active { transform:scale(.88) rotate(-4deg); }
+@keyframes sway { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+.fly { position:absolute; pointer-events:none; font-family:system-ui,sans-serif; font-weight:700; color:#ffd23f; text-shadow:0 0 12px rgba(255,210,63,0.6); animation:flyUp 1s ease-out forwards; z-index:6; }
+@keyframes flyUp { 0%{opacity:1;transform:translateY(0) scale(1)} 100%{opacity:0;transform:translateY(-90px) scale(1.25)} }
+.golden { position:fixed; left:0; z-index:50; cursor:pointer; font-size:52px; line-height:1; filter:drop-shadow(0 0 16px #ffd23f); animation:flyAcross 9s linear forwards; }
+@keyframes flyAcross { from{transform:translateX(-70px)} to{transform:translateX(calc(100vw + 70px))} }
+.santa { position:fixed; left:0; z-index:50; cursor:pointer; font-size:60px; line-height:1; filter:drop-shadow(0 0 18px rgba(255,80,80,0.65)); animation:santaFly 12s linear forwards; }
+.santa-inner { display:inline-block; animation:santaBob 1.1s ease-in-out infinite; }
+@keyframes santaFly { from{transform:translateX(-90px)} to{transform:translateX(calc(100vw + 90px))} }
+@keyframes santaBob { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-12px) rotate(4deg)} }
+.fw { position:fixed; width:7px; height:7px; border-radius:50%; z-index:55; pointer-events:none; animation:fwFly 1.2s ease-out forwards; }
+@keyframes fwFly { from{transform:translate(0,0);opacity:1} to{transform:translate(var(--tx),var(--ty));opacity:0} }
+.toast { position:fixed; top:46px; left:50%; transform:translateX(-50%); background:linear-gradient(160deg,#2a3a5e,#1d2440);
+  border:1px solid #ffd23f; color:#ffd23f; font-family:system-ui,sans-serif; font-size:15px; font-weight:600;
+  padding:12px 22px; border-radius:999px; z-index:60; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5); animation:toastIn .3s ease-out; }
+@keyframes toastIn { from{opacity:0;transform:translate(-50%,-12px)} to{opacity:1;transform:translate(-50%,0)} }
+.shop { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; margin-top:18px; }
+.item { display:flex; align-items:center; justify-content:space-between; gap:10px; background:rgba(255,255,255,0.05);
+  border:1px solid rgba(240,230,200,0.18); border-radius:16px; padding:12px 14px; text-align:left; font-family:system-ui,sans-serif; width:100%; }
+.item .info { flex:1; }
+.item .name { font-weight:600; font-size:16px; }
+.item .desc { color:#9a92b4; font-size:13px; margin-top:2px; }
+.item .eff { color:#ffd23f; font-size:13px; margin-top:2px; }
+.item button { font-family:system-ui,sans-serif; font-size:15px; font-weight:600; padding:10px 14px; border:none; border-radius:999px; cursor:pointer;
+  background:radial-gradient(circle at 30% 25%,#7fd8a0,#3fa870); color:#0c1a12; white-space:nowrap; transition:transform .1s,filter .2s; }
+.item button.prem { background:radial-gradient(circle at 30% 25%,#ffe27a,#d8a44c); color:#241a00; }
+.item button:hover:not(:disabled) { filter:brightness(1.08); transform:translateY(-1px); }
+.item button:disabled { opacity:.4; cursor:default; }
+.item button.maxed { background:rgba(255,255,255,0.12); color:#c9b88a; }
+.item.daily { border-color:rgba(255,120,80,0.5); margin-top:18px; }
+.item.daily .name { color:#ff8a7a; }
+.prem-stars { font-family:system-ui,sans-serif; font-size:44px; font-weight:700; color:#ffd23f; text-shadow:0 0 22px rgba(255,210,63,0.5); }
+.prem-note { color:#9a92b4; font-family:system-ui,sans-serif; font-size:13px; margin:4px 0 6px; }
+.achv-title { margin-top:24px; font-family:system-ui,sans-serif; font-size:16px; font-weight:700; color:#d8a44c; letter-spacing:1px; }
+.achvs { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin-top:10px; text-align:left; }
+.achv { padding:10px 12px; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(240,230,200,0.15); font-family:system-ui,sans-serif; font-size:13px; }
+.achv .an { font-weight:600; font-size:14px; }
+.achv .ad { color:#9a92b4; margin-top:2px; }
+.achv .ar { color:#ffd23f; font-weight:700; margin-top:3px; }
+.achv.locked { opacity:.45; }
+.achv.done { border-color:rgba(255,210,63,0.5); background:rgba(255,210,63,0.08); }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; font-family:system-ui,sans-serif; text-align:left; }
+.stat { background:rgba(255,255,255,0.05); border:1px solid rgba(240,230,200,0.15); border-radius:14px; padding:12px 14px; }
+.stat .sl { color:#9a92b4; font-size:12px; letter-spacing:1px; text-transform:uppercase; }
+.stat .sv { color:#f0e6c8; font-size:20px; font-weight:700; margin-top:3px; }
+.stat .sv.gold { color:#ffd23f; }
+.reset { margin-top:18px; font-family:system-ui,sans-serif; font-size:13px; color:#8a82a0; background:none; border:none; cursor:pointer; text-decoration:underline; }
+.reset:hover { color:#ff6b5a; }
+.scene { position:relative; height:260px; border-radius:16px; overflow:hidden; border:1px solid rgba(240,230,200,0.18); }
+.scene [data-l="0"] { opacity:0; }
+.scene [data-l="1"] { filter:brightness(0.55); }
+.scene .glowable[data-l="3"] { filter:drop-shadow(0 0 14px rgba(255,210,63,0.6)) brightness(1.15); }
+#sceneLiving { background:repeating-linear-gradient(90deg,rgba(255,255,255,0.02) 0 6px,transparent 6px 26px),linear-gradient(#2e3a60,#1a2138); }
+.scene .floor { position:absolute; left:0; right:0; bottom:0; height:26%; background:repeating-linear-gradient(90deg,rgba(0,0,0,0.18) 0 2px,transparent 2px 46px),linear-gradient(#3a2f22,#241c13); border-top:3px solid #56432c; }
+.lv-garland { position:absolute; left:5%; right:5%; top:6px; height:26px; display:flex; justify-content:space-around; align-items:flex-start; }
+.lv-garland::before { content:''; position:absolute; left:0; right:0; top:4px; height:2px; background:rgba(240,230,200,0.3); border-radius:2px; }
+.lv-garland span { width:12px; height:16px; margin-top:7px; border-radius:50% 50% 45% 45%; background:#6a6a78; color:#ffd23f; animation:blink 2.4s ease-in-out infinite; }
+.lv-garland span:nth-child(1){animation-delay:0s} .lv-garland span:nth-child(2){animation-delay:.4s}
+.lv-garland span:nth-child(3){animation-delay:.8s} .lv-garland span:nth-child(4){animation-delay:1.2s}
+.lv-garland span:nth-child(5){animation-delay:1.6s} .lv-garland span:nth-child(6){animation-delay:2s}
+.lv-garland[data-l="0"] span { visibility:hidden; }
+.lv-garland[data-l="1"] span { filter:grayscale(1); }
+.lv-garland[data-l="2"] span:nth-child(1),.lv-garland[data-l="3"] span:nth-child(1){background:#ff5b4a}
+.lv-garland[data-l="2"] span:nth-child(2),.lv-garland[data-l="3"] span:nth-child(2){background:#ffd23f}
+.lv-garland[data-l="2"] span:nth-child(3),.lv-garland[data-l="3"] span:nth-child(3){background:#3fd68a}
+.lv-garland[data-l="2"] span:nth-child(4),.lv-garland[data-l="3"] span:nth-child(4){background:#4ac3ff}
+.lv-garland[data-l="2"] span:nth-child(5),.lv-garland[data-l="3"] span:nth-child(5){background:#ff7fc2}
+.lv-garland[data-l="2"] span:nth-child(6),.lv-garland[data-l="3"] span:nth-child(6){background:#b06bff}
+.lv-garland[data-l="3"] span { box-shadow:0 0 14px currentColor; }
+.lv-window { position:absolute; right:6%; top:8%; width:110px; height:74px; border:6px solid #6b543a; border-radius:6px; background:linear-gradient(#0c1440,#1c2a5e); overflow:hidden; }
+.lv-window::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:5px; margin-left:-2.5px; background:#6b543a; }
+.lv-window::after { content:''; position:absolute; top:50%; left:0; right:0; height:5px; margin-top:-2.5px; background:#6b543a; }
+.lv-window .moon { position:absolute; top:8px; right:10px; width:16px; height:16px; border-radius:50%; background:#f4ead0; box-shadow:0 0 12px rgba(244,234,208,0.8); }
+.lv-window .wsnow { position:absolute; left:0; right:0; top:-60px; bottom:-60px;
+  background-image:radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,0.9) 99%,transparent),radial-gradient(2px 2px at 60% 10%,rgba(255,255,255,0.75) 99%,transparent),radial-gradient(2px 2px at 85% 45%,rgba(255,255,255,0.65) 99%,transparent);
+  background-size:56px 56px; animation:wsnowfall 4.5s linear infinite; }
+@keyframes wsnowfall { to { transform:translateY(56px); } }
+.lv-window .wsill { position:absolute; left:-8px; right:-8px; bottom:-12px; height:12px; background:#57452f; border-radius:3px; }
+.lv-window[data-l="3"] { box-shadow:0 0 26px rgba(255,210,63,0.4); }
+.lv-fire { position:absolute; right:14%; bottom:24%; width:120px; height:96px; }
+.lv-fire .f-body { position:absolute; inset:0; border-radius:6px;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,0.25) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(0,0,0,0.2) 0 2px,transparent 2px 22px),linear-gradient(#8a4a35,#6e3a29);
+  box-shadow:inset 0 -6px 10px rgba(0,0,0,0.35); }
+.lv-fire .f-box { position:absolute; left:22px; right:22px; bottom:0; height:42px; background:#120c08; border-radius:6px 6px 0 0; }
+.lv-fire .logs { position:absolute; left:50%; bottom:4px; width:52px; height:8px; margin-left:-26px; background:#4a2f18; border-radius:4px; }
+.lv-fire .logs::after { content:''; position:absolute; left:6px; top:-6px; width:40px; height:6px; background:#5a3a20; border-radius:3px; transform:rotate(-4deg); }
+.lv-fire .flame { position:absolute; bottom:8px; width:14px; border-radius:50% 50% 30% 30%; background:linear-gradient(#ffd23f,#ff6b2a); transform-origin:50% 100%; opacity:0; transition:opacity .4s,height .3s; animation:flick .7s ease-in-out infinite alternate; }
+.lv-fire .f1{left:46px;height:24px} .lv-fire .f2{left:32px;height:17px;animation-delay:.25s} .lv-fire .f3{left:62px;height:16px;animation-delay:.5s}
+@keyframes flick { from{transform:scaleY(0.85) scaleX(1)} to{transform:scaleY(1.18) scaleX(0.9)} }
+.lv-fire .f-glow { position:absolute; inset:-18px; border-radius:50%; background:radial-gradient(circle,rgba(255,150,50,0.35),transparent 65%); opacity:0; transition:opacity .4s; pointer-events:none; }
+.lv-fire[data-l="2"] .flame,.lv-fire[data-l="3"] .flame { opacity:1; }
+.lv-fire[data-l="3"] .flame { height:28px; }
+.lv-fire[data-l="3"] .f-glow { opacity:1; }
+.lv-tree { position:absolute; left:6%; bottom:22%; width:80px; height:140px; }
+.lv-tree .t-tier { position:absolute; left:50%; transform:translateX(-50%); background:linear-gradient(#2c9a5e,#1f7a4d); clip-path:polygon(50% 0,100% 100%,0 100%); }
+.lv-tree .t1{top:16px;width:30px;height:28px} .lv-tree .t2{top:38px;width:48px;height:36px} .lv-tree .t3{top:66px;width:64px;height:44px}
+.lv-tree .t-trunk { position:absolute; left:50%; top:110px; width:14px; height:22px; margin-left:-7px; background:#5a3a20; border-radius:2px; }
+.lv-tree .t-orn { position:absolute; width:7px; height:7px; border-radius:50%; }
+.lv-tree .o1{left:30px;top:46px;background:#ff5b4a} .lv-tree .o2{left:44px;top:56px;background:#ffd23f}
+.lv-tree .o3{left:24px;top:78px;background:#4ac3ff} .lv-tree .o4{left:48px;top:84px;background:#ff7fc2} .lv-tree .o5{left:36px;top:94px;background:#ffd23f}
+.lv-tree .t-star { position:absolute; left:50%; top:-8px; transform:translateX(-50%); font-size:20px; }
+.lv-tree[data-l="1"] .t2,.lv-tree[data-l="1"] .t3,.lv-tree[data-l="1"] .t-orn,.lv-tree[data-l="1"] .t-star { display:none; }
+.lv-tree[data-l="2"] .t-star { display:none; }
+.lv-candle { position:absolute; right:2%; bottom:24%; width:70px; height:52px; }
+.lv-candle .cnd { position:absolute; bottom:0; width:9px; background:#e8dcc0; border-radius:2px; }
+.lv-candle .cnd i { position:absolute; top:-9px; left:50%; width:7px; height:9px; margin-left:-3.5px; border-radius:50% 50% 40% 40%; background:radial-gradient(circle at 50% 70%,#fff6c8,#ffb13f); animation:flick .55s ease-in-out infinite alternate; }
+.lv-candle .k1{left:2px;height:24px} .lv-candle .k2{left:28px;height:30px;animation-delay:.2s} .lv-candle .k3{left:54px;height:20px;animation-delay:.4s}
+.lv-candle[data-l="1"] .k2,.lv-candle[data-l="1"] .k3 { visibility:hidden; }
+.lv-couch { position:absolute; left:50%; bottom:22%; width:130px; height:58px; transform:translateX(-50%); }
+.lv-couch .c-stool { position:absolute; bottom:0; left:46px; width:38px; height:34px; background:#6b4a2c; border-radius:5px; }
+.lv-couch .c-back { position:absolute; top:0; left:12px; width:106px; height:34px; background:#7a4634; border-radius:12px 12px 0 0; }
+.lv-couch .c-seat { position:absolute; bottom:0; left:0; width:130px; height:24px; background:#8a5040; border-radius:8px; }
+.lv-couch .c-arm { position:absolute; bottom:0; width:16px; height:38px; background:#6b3c2e; border-radius:8px; }
+.lv-couch .a1{left:0} .lv-couch .a2{right:0}
+.lv-couch .c-pill { position:absolute; width:20px; height:16px; border-radius:5px; bottom:24px; }
+.lv-couch .p1{left:22px;background:#ffd23f} .lv-couch .p2{right:22px;background:#3fa870}
+.lv-couch[data-l="1"] .c-back,.lv-couch[data-l="1"] .c-seat,.lv-couch[data-l="1"] .c-arm,.lv-couch[data-l="1"] .c-pill { display:none; }
+.lv-couch[data-l="2"] .c-stool,.lv-couch[data-l="2"] .c-pill { display:none; }
+.lv-couch[data-l="3"] .c-stool { display:none; }
+.lv-presents { position:absolute; left:22%; bottom:22%; width:100px; height:34px; }
+.lv-presents .pr { position:absolute; bottom:0; border-radius:3px; }
+.lv-presents .pr::after { content:''; position:absolute; left:50%; top:0; bottom:0; width:5px; margin-left:-2.5px; background:rgba(255,255,255,0.85); }
+.lv-presents .pr1{left:0;width:30px;height:24px;background:#c0392b} .lv-presents .pr2{left:32px;width:26px;height:20px;background:#2e86c1} .lv-presents .pr3{left:58px;width:34px;height:26px;background:#27ae60}
+.lv-presents[data-l="1"] .pr2,.lv-presents[data-l="1"] .pr3 { display:none; }
+.lv-presents[data-l="2"] .pr3 { display:none; }
+#sceneKitchen { background:repeating-linear-gradient(0deg,rgba(255,255,255,0.03) 0 4px,transparent 4px 30px),linear-gradient(#5a4436,#33251a); }
+.kw-floor { position:absolute; left:0; right:0; bottom:0; height:26%;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,0.2) 0 2px,transparent 2px 40px),repeating-linear-gradient(0deg,rgba(0,0,0,0.15) 0 2px,transparent 2px 26px),linear-gradient(#7a5a3a,#4a3624);
+  border-top:3px solid #8a6a44; }
+.k-stove { position:absolute; left:5%; bottom:24%; width:120px; height:104px; }
+.k-stove .s-body { position:absolute; inset:0; border-radius:8px 8px 4px 4px; background:linear-gradient(#3a3a42,#26262c); box-shadow:inset 0 4px 8px rgba(255,255,255,0.06),0 6px 14px rgba(0,0,0,0.4); }
+.k-stove .s-top { position:absolute; top:-6px; left:6px; right:6px; height:10px; background:#1a1a20; border-radius:4px; }
+.k-stove .s-door { position:absolute; left:16px; right:16px; bottom:10px; height:44px; background:#100c0a; border-radius:6px; border:3px solid #55555e; }
+.k-stove .s-fire { position:absolute; bottom:14px; width:12px; border-radius:50% 50% 30% 30%; background:linear-gradient(#ffd23f,#ff6b2a); transform-origin:50% 100%; opacity:0; animation:flick .6s ease-in-out infinite alternate; }
+.k-stove .sf1{left:34px;height:20px} .k-stove .sf2{left:60px;height:15px;animation-delay:.3s}
+.k-stove[data-l="2"] .s-fire,.k-stove[data-l="3"] .s-fire { opacity:1; }
+.k-stove .s-glow { position:absolute; inset:-16px; border-radius:50%; background:radial-gradient(circle,rgba(255,150,50,0.3),transparent 65%); opacity:0; }
+.k-stove[data-l="3"] .s-glow { opacity:1; }
+.k-kettle { position:absolute; left:calc(5% + 40px); bottom:63%; width:34px; height:26px; }
+.k-kettle .kt-body { position:absolute; bottom:0; left:0; right:0; height:22px; background:linear-gradient(#c9ccd6,#8a8e9c); border-radius:40% 40% 30% 30%; }
+.k-kettle .kt-spout { position:absolute; top:6px; left:-8px; width:12px; height:6px; background:#8a8e9c; border-radius:3px; }
+.k-kettle .kt-handle { position:absolute; top:-7px; left:8px; width:18px; height:10px; border:3px solid #5a5e6a; border-bottom:none; border-radius:8px 8px 0 0; }
+.k-kettle .steam { position:absolute; top:-6px; width:4px; height:10px; border-radius:50%; background:rgba(255,255,255,0.6); opacity:0; animation:steamUp 1.4s ease-out infinite; }
+.k-kettle .st1{left:6px} .k-kettle .st2{left:14px;animation-delay:.45s} .k-kettle .st3{left:22px;animation-delay:.9s}
+@keyframes steamUp { 0%{opacity:0;transform:translateY(0) scale(0.6)} 25%{opacity:.8} 100%{opacity:0;transform:translateY(-26px) scale(1.4)} }
+.k-kettle[data-l="3"] .steam { opacity:1; }
+.k-table { position:absolute; right:10%; bottom:24%; width:140px; height:66px; }
+.k-table .tb-top { position:absolute; top:0; left:0; right:0; height:12px; background:linear-gradient(#8a6236,#6b4a28); border-radius:4px; box-shadow:0 4px 8px rgba(0,0,0,0.35); }
+.k-table .tb-leg { position:absolute; top:12px; width:9px; height:54px; background:#5a3e20; border-radius:2px; }
+.k-table .tl1{left:10px} .k-table .tl2{right:10px}
+.k-table .plate { position:absolute; top:-8px; left:30px; width:26px; height:10px; background:#e8e4d8; border-radius:50%; }
+.k-table .pie { position:absolute; top:-14px; left:60px; width:30px; height:12px; background:linear-gradient(#d8a44c,#b07830); border-radius:6px 6px 2px 2px; }
+.k-table[data-l="3"] .pie { filter:drop-shadow(0 0 8px rgba(255,210,63,0.7)); }
+.k-clock { position:absolute; right:4%; top:8%; width:46px; height:60px; }
+.k-clock .cl-body { position:absolute; top:0; left:0; right:0; height:44px; background:linear-gradient(#6b4a28,#4a3218); border-radius:22px 22px 4px 4px; }
+.k-clock .cl-face { position:absolute; top:5px; left:50%; width:26px; height:26px; margin-left:-13px; background:#f4ead0; border-radius:50%; }
+.k-clock .cl-hand { position:absolute; top:8px; left:50%; width:2px; height:10px; margin-left:-1px; background:#333; transform-origin:50% 100%; animation:swing 2s ease-in-out infinite alternate; }
+@keyframes swing { from{transform:rotate(-30deg)} to{transform:rotate(30deg)} }
+.k-clock .cl-pend { position:absolute; top:44px; left:50%; width:3px; height:12px; margin-left:-1.5px; background:#8a6a3a; transform-origin:50% 0%; animation:swing 2s ease-in-out infinite alternate; }
+.k-rug { position:absolute; left:28%; bottom:5%; width:140px; height:30px; border-radius:50%; background:repeating-linear-gradient(90deg,#a03a2e 0 10px,#c04a3e 10px 20px); border:3px solid #7a2820; }
+.k-rug[data-l="3"] { border-color:#ffd23f; }
+#sceneYard { background:radial-gradient(1.5px 1.5px at 15% 22%,rgba(255,255,255,0.8) 99%,transparent),radial-gradient(1.5px 1.5px at 34% 12%,rgba(255,255,255,0.6) 99%,transparent),radial-gradient(1.5px 1.5px at 58% 18%,rgba(255,255,255,0.7) 99%,transparent),radial-gradient(1.5px 1.5px at 80% 10%,rgba(255,255,255,0.6) 99%,transparent),radial-gradient(1.5px 1.5px at 68% 30%,rgba(255,255,255,0.5) 99%,transparent),linear-gradient(#0a1030,#1c2a5e 70%,#24356e); }
+.yd-moon { position:absolute; top:10px; right:12%; width:22px; height:22px; border-radius:50%; background:#f4ead0; box-shadow:0 0 18px rgba(244,234,208,0.8); }
+.yd-ground { position:absolute; left:0; right:0; bottom:0; height:34%; background:linear-gradient(#e8ecf6,#b8c4dc); border-radius:100% 100% 0 0 / 40px 40px 0 0; }
+.y-lantern { position:absolute; left:7%; bottom:30%; width:26px; height:96px; }
+.y-lantern .l-post { position:absolute; bottom:0; left:10px; width:6px; height:66px; background:#2a2a32; border-radius:2px; }
+.y-lantern .l-base { position:absolute; bottom:0; left:4px; width:18px; height:6px; background:#2a2a32; border-radius:2px; }
+.y-lantern .l-lamp { position:absolute; top:0; left:2px; width:22px; height:26px; background:#44444e; border-radius:4px; }
+.y-lantern .l-light { position:absolute; top:5px; left:7px; width:12px; height:16px; background:radial-gradient(circle at 50% 60%,#fff6c8,#ffb13f); border-radius:3px; opacity:.4; }
+.y-lantern[data-l="2"] .l-light,.y-lantern[data-l="3"] .l-light { opacity:1; animation:flick 1.6s ease-in-out infinite alternate; }
+.y-lantern[data-l="3"] { filter:drop-shadow(0 0 16px rgba(255,200,80,0.7)); }
+.y-hill { position:absolute; right:4%; bottom:24%; width:160px; height:84px; }
+.y-hill .h-mound { position:absolute; bottom:0; left:0; right:0; height:60px; background:linear-gradient(#f6f9ff,#cdd8ec); border-radius:60% 60% 0 0 / 100% 100% 0 0; }
+.y-hill .h-sled { position:absolute; bottom:42px; left:30px; width:34px; height:8px; background:#c0392b; border-radius:4px; transform:rotate(-14deg); }
+.y-hill .h-sled::after { content:''; position:absolute; top:-10px; left:6px; width:16px; height:10px; background:#8a2a20; border-radius:3px; }
+.y-rink { position:absolute; left:30%; bottom:8%; width:150px; height:44px; background:linear-gradient(#bfe3f2,#8ec4e0); border-radius:50%; box-shadow:inset 0 4px 10px rgba(255,255,255,0.6); }
+.y-rink::after { content:''; position:absolute; left:20%; top:30%; width:60%; height:4px; background:rgba(255,255,255,0.7); border-radius:2px; transform:rotate(-3deg); }
+.y-rink[data-l="3"] { box-shadow:inset 0 4px 10px rgba(255,255,255,0.6),0 0 20px rgba(140,210,240,0.5); }
+.y-trees { position:absolute; right:30%; bottom:28%; width:90px; height:80px; }
+.y-trees .tr { position:absolute; bottom:0; background:linear-gradient(#2c9a5e,#1f7a4d); clip-path:polygon(50% 0,100% 100%,0 100%); }
+.y-trees .tr1{left:0;width:30px;height:48px} .y-trees .tr2{left:28px;width:38px;height:62px} .y-trees .tr3{left:62px;width:26px;height:42px}
+.y-trees .tr::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:14px; height:8px; background:#f0f4fc; border-radius:0 0 50% 50%; }
+.y-statue { position:absolute; left:12%; bottom:27%; width:40px; height:40px; }
+.y-statue .st-block { position:absolute; inset:4px; transform:rotate(45deg); background:linear-gradient(135deg,rgba(190,225,250,0.85),rgba(140,180,220,0.55)); border:2px solid rgba(220,240,255,0.9); border-radius:6px; box-shadow:inset 0 0 10px rgba(255,255,255,0.6); }
+.y-statue[data-l="3"] { filter:drop-shadow(0 0 16px rgba(160,220,255,0.8)); }
+#sceneBedroom { background:repeating-linear-gradient(90deg,rgba(255,255,255,0.035) 0 8px,transparent 8px 34px),linear-gradient(#233055,#141c38); }
+.bd-floor { position:absolute; left:0; right:0; bottom:0; height:26%; background:linear-gradient(#4a3648,#2c2030); border-top:3px solid #6a4a5c; }
+.bd-bed { position:absolute; left:6%; bottom:22%; width:150px; height:70px; }
+.bd-bed .mattress { position:absolute; bottom:0; left:14px; right:0; height:30px; background:linear-gradient(#d8d4c8,#b0aa9a); border-radius:6px; }
+.bd-bed .frame { position:absolute; bottom:0; left:6px; right:0; height:10px; background:#5a3a20; border-radius:3px; }
+.bd-bed .head { position:absolute; bottom:10px; left:0; width:16px; height:52px; background:#5a3a20; border-radius:5px 5px 0 0; }
+.bd-bed .pillow { position:absolute; bottom:28px; left:22px; width:40px; height:18px; background:#f4f0e4; border-radius:8px; }
+.bd-bed .blanket { position:absolute; bottom:26px; left:66px; right:6px; height:20px; background:linear-gradient(#a03a5e,#7a2a46); border-radius:4px; }
+.bd-bed .cat { position:absolute; bottom:40px; right:26px; width:26px; height:16px; background:#3a3a44; border-radius:50% 50% 40% 40%; }
+.bd-bed .cat::before { content:''; position:absolute; top:-7px; left:2px; width:12px; height:11px; background:#3a3a44; border-radius:50%; }
+.bd-bed .cat::after { content:''; position:absolute; top:5px; left:-12px; width:16px; height:5px; background:#3a3a44; border-radius:4px; transform:rotate(-18deg); }
+.bd-bed[data-l="1"] .pillow,.bd-bed[data-l="1"] .blanket,.bd-bed[data-l="1"] .cat { display:none; }
+.bd-bed[data-l="2"] .cat { display:none; }
+.bd-lamp { position:absolute; left:34%; bottom:24%; width:44px; height:74px; }
+.bd-lamp .lb-table { position:absolute; bottom:0; left:0; right:0; height:18px; background:#5a3e20; border-radius:4px; }
+.bd-lamp .lb-stem { position:absolute; bottom:18px; left:50%; width:6px; height:20px; margin-left:-3px; background:#7a5a30; }
+.bd-lamp .lb-shade { position:absolute; top:12px; left:4px; right:4px; height:22px; background:linear-gradient(#d8b46a,#b08848); clip-path:polygon(18% 0,82% 0,100% 100%,0 100%); border-radius:4px; }
+.bd-lamp .lb-glow { position:absolute; top:-6px; left:-30px; right:-30px; bottom:30px; border-radius:50%; background:radial-gradient(circle,rgba(255,220,120,0.35),transparent 70%); opacity:0; transition:opacity .4s; }
+.bd-lamp[data-l="2"] .lb-glow,.bd-lamp[data-l="3"] .lb-glow { opacity:1; }
+.bd-lamp[data-l="3"] { filter:drop-shadow(0 0 16px rgba(255,220,120,0.7)); }
+.bd-shelf { position:absolute; left:48%; bottom:40%; width:120px; height:66px; }
+.bd-shelf .sh-board { position:absolute; left:0; right:0; bottom:22px; height:8px; background:#6b4a28; border-radius:3px; }
+.bd-shelf .bk { position:absolute; bottom:30px; width:9px; border-radius:2px 2px 0 0; }
+.bd-shelf .b1{left:8px;height:26px;background:#c0392b} .bd-shelf .b2{left:19px;height:30px;background:#2e86c1}
+.bd-shelf .b3{left:30px;height:24px;background:#27ae60} .bd-shelf .b4{left:41px;height:28px;background:#d8a44c}
+.bd-shelf .b5{left:52px;height:26px;background:#8e5ea2} .bd-shelf .b6{left:63px;height:29px;background:#e07b39}
+.bd-shelf .bear { position:absolute; bottom:30px; right:10px; width:22px; height:20px; background:#8a6236; border-radius:45%; }
+.bd-shelf .bear::before { content:''; position:absolute; top:-8px; left:4px; width:14px; height:12px; background:#8a6236; border-radius:45%; }
+.bd-shelf[data-l="1"] .b3,.bd-shelf[data-l="1"] .b4,.bd-shelf[data-l="1"] .b5,.bd-shelf[data-l="1"] .b6,.bd-shelf[data-l="1"] .bear { display:none; }
+.bd-shelf[data-l="2"] .b5,.bd-shelf[data-l="2"] .b6,.bd-shelf[data-l="2"] .bear { display:none; }
+.bd-picture { position:absolute; right:6%; top:10%; width:76px; height:58px; background:linear-gradient(#a8d4e8,#e8f4fa); border:6px solid #6b4a28; border-radius:4px; overflow:hidden; }
+.bd-picture .pt-tree { position:absolute; bottom:0; left:12px; width:22px; height:26px; background:#1f7a4d; clip-path:polygon(50% 0,100% 100%,0 100%); }
+.bd-picture .pt-snowman { position:absolute; bottom:0; right:14px; width:16px; height:20px; background:#fff; border-radius:45%; }
+.bd-picture .pt-snowman::before { content:''; position:absolute; top:-8px; left:4px; width:8px; height:8px; background:#fff; border-radius:50%; }
+.bd-picture[data-l="3"] { filter:drop-shadow(0 0 12px rgba(255,210,63,0.5)); }
+.bd-alarm { position:absolute; left:27%; bottom:22%; width:34px; height:34px; }
+.bd-alarm .al-body { position:absolute; inset:6px 2px 0; background:radial-gradient(circle at 35% 30%,#ff8a7a,#c0392b); border-radius:50%; }
+.bd-alarm .al-face { position:absolute; top:9px; left:7px; right:7px; bottom:5px; background:#f4ead0; border-radius:50%; }
+.bd-alarm .al-hand { position:absolute; top:12px; left:50%; width:2px; height:8px; margin-left:-1px; background:#333; transform-origin:50% 100%; animation:swing 1.2s ease-in-out infinite alternate; }
+.bd-alarm .al-bell { position:absolute; top:0; width:12px; height:8px; background:#c0392b; border-radius:50% 50% 0 0; }
+.bd-alarm .bl1{left:-1px;transform:rotate(-22deg)} .bd-alarm .bl2{right:-1px;transform:rotate(22deg)}
+.bd-alarm[data-l="3"] { filter:drop-shadow(0 0 10px rgba(255,120,100,0.7)); }
+#sceneAttic { background:linear-gradient(#14101e,#201830); }
+.at-roof { position:absolute; left:-6%; right:-6%; top:-6px; height:46px; background:linear-gradient(#3a2c48,#2a1f36); clip-path:polygon(0 100%,8% 0,92% 0,100% 100%); border-bottom:3px solid #4a3a5c; }
+.at-beam { position:absolute; width:10px; background:#4a3828; border-radius:3px; }
+.at-b1{left:12%;top:26px;height:92px;transform:rotate(14deg)} .at-b2{right:12%;top:26px;height:92px;transform:rotate(-14deg)}
+.at-dust { position:absolute; inset:0;
+  background-image:radial-gradient(1.5px 1.5px at 20% 40%,rgba(255,255,255,0.15) 99%,transparent),radial-gradient(1.5px 1.5px at 50% 60%,rgba(255,255,255,0.12) 99%,transparent),radial-gradient(1.5px 1.5px at 75% 35%,rgba(255,255,255,0.15) 99%,transparent); }
+.at-ladder { position:absolute; left:8%; bottom:6%; width:46px; height:150px; }
+.at-ladder .ld-rail { position:absolute; top:0; bottom:0; width:7px; background:#8a6a3a; border-radius:3px; }
+.at-ladder .lr1{left:0} .at-ladder .lr2{right:0}
+.at-ladder .ld-step { position:absolute; left:4px; right:4px; height:5px; background:#a5824a; border-radius:2px; }
+.at-ladder .ls1{bottom:22px} .at-ladder .ls2{bottom:62px} .at-ladder .ls3{bottom:102px} .at-ladder .ls4{bottom:142px}
+.at-boxes { position:absolute; left:30%; bottom:8%; width:110px; height:70px; }
+.at-boxes .bx { position:absolute; border-radius:3px; }
+.at-boxes .bx::after { content:''; position:absolute; left:0; right:0; top:40%; height:5px; background:rgba(0,0,0,0.25); }
+.at-boxes .x1{left:0;bottom:0;width:44px;height:30px;background:#a5824a} .at-boxes .x2{left:46px;bottom:0;width:38px;height:26px;background:#8a6a3a}
+.at-boxes .x3{left:22px;bottom:30px;width:36px;height:26px;background:#c9a45c;transform:rotate(-4deg)}
+.at-boxes[data-l="1"] .x2,.at-boxes[data-l="1"] .x3 { display:none; }
+.at-boxes[data-l="2"] .x3 { display:none; }
+.at-toys { position:absolute; left:58%; bottom:8%; width:80px; height:60px; }
+.at-toys .ty { position:absolute; border-radius:50%; }
+.at-toys .t1{left:4px;bottom:0;width:26px;height:26px;background:radial-gradient(circle at 35% 30%,#ff8a7a,#c0392b)}
+.at-toys .t2{left:34px;bottom:4px;width:20px;height:20px;background:radial-gradient(circle at 35% 30%,#7fd8a0,#2e8b57)}
+.at-toys .t3{left:56px;bottom:0;width:18px;height:18px;background:radial-gradient(circle at 35% 30%,#ffd23f,#b07830)}
+.at-toys .rock { position:absolute; left:24px; bottom:2px; width:30px; height:36px; background:linear-gradient(#8a6236,#6b4a28); border-radius:45% 45% 40% 40%; }
+.at-toys .rock::before { content:''; position:absolute; top:-10px; left:6px; width:18px; height:16px; background:#8a6236; border-radius:45%; }
+.at-toys .rock::after { content:''; position:absolute; top:8px; left:10px; width:4px; height:4px; background:#241c13; border-radius:50%; box-shadow:8px 0 0 #241c13; }
+.at-toys[data-l="1"] .t2,.at-toys[data-l="1"] .t3,.at-toys[data-l="1"] .rock { display:none; }
+.at-toys[data-l="2"] .t3,.at-toys[data-l="2"] .rock { display:none; }
+.at-chest { position:absolute; right:6%; bottom:8%; width:70px; height:52px; }
+.at-chest .ch-body { position:absolute; bottom:0; left:0; right:0; height:32px; background:linear-gradient(#8a5a2c,#6b421e); border-radius:4px; }
+.at-chest .ch-lid { position:absolute; top:6px; left:0; right:0; height:20px; background:linear-gradient(#a5723a,#8a5a2c); border-radius:10px 10px 0 0; }
+.at-chest .ch-lock { position:absolute; top:20px; left:50%; width:12px; height:14px; margin-left:-6px; background:#ffd23f; border-radius:3px; box-shadow:0 0 6px rgba(255,210,63,0.6); }
+.at-chest .ch-glow { position:absolute; inset:-14px; border-radius:50%; background:radial-gradient(circle,rgba(255,210,63,0.3),transparent 65%); opacity:0; transition:opacity .4s; }
+.at-chest[data-l="3"] .ch-glow { opacity:1; }
+.at-chest[data-l="3"] { filter:drop-shadow(0 0 14px rgba(255,210,63,0.7)); }
+.room-bonus { margin:14px 0 4px; font-family:system-ui,sans-serif; font-size:15px; color:#ffd23f; font-weight:600; }
+.room-note { color:#9a92b4; font-family:system-ui,sans-serif; font-size:13px; margin:0 0 10px; }
+.rtabs { display:flex; justify-content:center; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.rtab { font-family:system-ui,sans-serif; font-size:14px; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer;
+  background:rgba(255,255,255,0.05); color:#b8b0c8; border:1px solid rgba(240,230,200,0.15); }
+.rtab.active { background:rgba(255,210,63,0.14); color:#ffd23f; border-color:rgba(255,210,63,0.45); }
+.rtab:disabled { opacity:.45; cursor:default; }
+.room-lock-note { color:#9a92b4; font-family:system-ui,sans-serif; font-size:14px; padding:20px 0; }
+@media (max-width:560px) {
+  .wrap { margin:40px 10px; padding:24px 14px 28px; }
+  h1 { font-size:26px; } #gift { font-size:90px; }
+  .shop { grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+  .stats { grid-template-columns:1fr; }
+  .lv-window { width:84px; height:58px; } .lv-fire { width:96px; height:78px; } .lv-fire .f-box { left:16px; right:16px; }
+  .lv-couch { width:104px; height:48px; } .lv-couch .c-seat { width:104px; } .lv-couch .c-back { width:86px; }
+  .lv-tree { transform:scale(0.85); transform-origin:bottom left; left:2%; }
+  .k-table { width:110px; } .k-table .pie { left:44px; }
+  .y-hill { width:120px; }
+  .bd-bed { transform:scale(0.85); transform-origin:bottom left; } .bd-shelf { width:96px; }
+}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="garland">
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+</div>
+<div class="wrap">
+  <h1>Новогодний кликер</h1>
+  <p class="cap">✦ собери снежинки ✦</p>
+  <div id="nyTimer">🎆 ...</div>
+
+  <div class="head-row">
+    <div class="tabs">
+      <button class="tab active" id="tabClicker">❄ Кликер</button>
+      <button class="tab" id="tabRoom">🏠 Комнаты</button>
+      <button class="tab premtab" id="tabPrem">⭐ Премиум</button>
+      <button class="tab" id="tabStats">📊 Статистика</button>
+    </div>
+    <button id="soundBtn" title="Звук вкл/выкл">🔊</button>
+  </div>
+
+  <div id="panelClicker">
+    <div id="score">❄ 0</div>
+    <div id="perSec">кликай, чтобы получить снежинки</div>
+    <div id="boostLine"></div>
+    <div id="comboLine"></div>
+    <div id="santaLine"></div>
+    <div class="room-line" id="roomLine">Комнаты: +0% к доходу</div>
+    <div class="stars-line" id="starsLine">Звёзды: 0 ⭐</div>
+
+    <div class="gift-zone">
+      <span id="gift" role="button" aria-label="Кликни по подарку">🎁</span>
+    </div>
+
+    <div class="item daily">
+      <div class="info">
+        <div class="name">🎄 Ежедневный подарок</div>
+        <div class="desc" id="dailyDesc">Загляни завтра</div>
+      </div>
+      <button id="dailyBtn" disabled>Забрать</button>
+    </div>
+
+    <div class="shop">
+      <div class="item">
+        <div class="info">
+          <div class="name">🎄 Сильный палец — ур. <span id="clickLvl">1</span></div>
+          <div class="desc">База: <span id="clickBase">1</span> · с шаром: <span id="clickReal">1</span> за клик</div>
+        </div>
+        <button id="buyClick">25 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">⛄ Снеговик — <span id="helperLvl">0</span></div>
+          <div class="desc">+1 снежинка/сек каждый</div>
+        </div>
+        <button id="buyHelper">50 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🛷 Летящие сани — <span id="sleighLvl">0</span></div>
+          <div class="desc">+5 снежинок/сек каждая</div>
+        </div>
+        <button id="buySleigh">500 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">❄️ Снежный шар — <span id="ballLvl">0</span></div>
+          <div class="desc">Множитель кликов: ×<span id="ballMult">1.0</span></div>
+        </div>
+        <button id="buyBall">200 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🎄 Новогодняя ёлка — <span id="treeLvl">0</span></div>
+          <div class="desc">+10 снежинок/сек за уровень</div>
+        </div>
+        <button id="buyTree">2 000 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🎁 Сундук с подарками — <span id="chestLvl">0</span></div>
+          <div class="desc">Разовый бонус: +<span id="chestBonus">2 000</span> ❄</div>
+        </div>
+        <button id="buyChest">3 000 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">⭐ Магия Санты — <span id="santaLvl">0</span></div>
+          <div class="desc">Кликает за тебя каждые 4 сек: +<span id="santaPower">0</span> ❄</div>
+        </div>
+        <button id="buySanta">5 000 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🍪 Молоко с печеньем — <span id="cookLvl">0</span></div>
+          <div class="desc">Комбо: окно <span id="cookWin">1.5</span> сек · предел ×<span id="cookMax">3.0</span></div>
+        </div>
+        <button id="buyCook">3 000 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🥛 Какао с зефирками — <span id="cocoaLvl">0</span></div>
+          <div class="desc">Пассивный доход ×<span id="cocoaMult">1.0</span></div>
+        </div>
+        <button id="buyCocoa">8 000 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🔔 Колокольчик — <span id="bellLvl">0</span></div>
+          <div class="desc">Снежинка чаще · буст <span id="bellBoost">30</span> сек</div>
+        </div>
+        <button id="buyBell">6 000 ❄</button>
+      </div>
+    </div>
+
+    <div class="achv-title">🏆 Достижения — за них дают звёзды ⭐ (<span id="achvCount">0</span>/<span id="achvTotal">21</span>)</div>
+    <div class="achvs" id="achvBox"></div>
+  </div>
+
+  <div id="panelPrem" style="display:none">
+    <div class="prem-stars" id="premStars">⭐ 0</div>
+    <p class="prem-note">Звёзды дают только достижения — купить их за снежинки нельзя.<br>Заработано за всё время: <span id="premTotal">0</span> ⭐</p>
+    <div class="shop" id="premShop"></div>
+  </div>
+
+  <div id="panelRoom" style="display:none">
+    <div class="rtabs">
+      <button class="rtab active" id="rtabLiving">🛋 Гостиная</button>
+      <button class="rtab" id="rtabKitchen">🍳 Кухня</button>
+      <button class="rtab" id="rtabYard">🌲 Двор</button>
+      <button class="rtab" id="rtabBedroom">🛏 Спальня</button>
+      <button class="rtab" id="rtabAttic">🪜 Чердак</button>
+    </div>
+
+    <div class="scene" id="sceneLiving">
+      <div class="floor"></div>
+      <div class="lv-garland" id="scGarland" data-l="0">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="lv-window" id="scWindow" data-l="0">
+        <div class="moon"></div><div class="wsnow"></div><div class="wsill"></div>
+      </div>
+      <div class="lv-tree" id="scTree" data-l="0">
+        <span class="t-star">⭐</span>
+        <div class="t-tier t1"></div><div class="t-tier t2"></div><div class="t-tier t3"></div>
+        <span class="t-orn o1"></span><span class="t-orn o2"></span><span class="t-orn o3"></span>
+        <span class="t-orn o4"></span><span class="t-orn o5"></span>
+        <div class="t-trunk"></div>
+      </div>
+      <div class="lv-presents" id="scPresents" data-l="0">
+        <div class="pr pr1"></div><div class="pr pr2"></div><div class="pr pr3"></div>
+      </div>
+      <div class="lv-fire" id="scFire" data-l="0">
+        <div class="f-glow"></div><div class="f-body"></div><div class="f-box"></div>
+        <span class="flame f1"></span><span class="flame f2"></span><span class="flame f3"></span>
+        <div class="logs"></div>
+      </div>
+      <div class="lv-candle" id="scCandle" data-l="0">
+        <span class="cnd k1"><i></i></span><span class="cnd k2"><i></i></span><span class="cnd k3"><i></i></span>
+      </div>
+      <div class="lv-couch" id="scCouch" data-l="0">
+        <div class="c-back"></div><div class="c-seat"></div>
+        <div class="c-arm a1"></div><div class="c-arm a2"></div>
+        <div class="c-pill p1"></div><div class="c-pill p2"></div>
+        <div class="c-stool"></div>
+      </div>
+    </div>
+
+    <div class="scene" id="sceneKitchen" style="display:none">
+      <div class="kw-floor"></div>
+      <div class="k-clock" id="kClock" data-l="0">
+        <div class="cl-body"></div><div class="cl-face"></div><div class="cl-hand"></div><div class="cl-pend"></div>
+      </div>
+      <div class="k-stove glowable" id="kStove" data-l="0">
+        <div class="s-glow"></div><div class="s-body"></div><div class="s-top"></div><div class="s-door"></div>
+        <span class="s-fire sf1"></span><span class="s-fire sf2"></span>
+      </div>
+      <div class="k-kettle glowable" id="kKettle" data-l="0">
+        <div class="kt-handle"></div><div class="kt-body"></div><div class="kt-spout"></div>
+        <span class="steam st1"></span><span class="steam st2"></span><span class="steam st3"></span>
+      </div>
+      <div class="k-table glowable" id="kTable" data-l="0">
+        <div class="pie"></div><div class="plate"></div>
+        <div class="tb-top"></div><div class="tb-leg tl1"></div><div class="tb-leg tl2"></div>
+      </div>
+      <div class="k-rug" id="kRug" data-l="0"></div>
+    </div>
+
+    <div class="scene" id="sceneYard" style="display:none">
+      <div class="yd-moon"></div>
+      <div class="yd-ground"></div>
+      <div class="y-lantern glowable" id="yLantern" data-l="0">
+        <div class="l-lamp"></div><div class="l-light"></div><div class="l-post"></div><div class="l-base"></div>
+      </div>
+      <div class="y-trees glowable" id="yTrees" data-l="0">
+        <div class="tr tr1"></div><div class="tr tr2"></div><div class="tr tr3"></div>
+      </div>
+      <div class="y-statue glowable" id="yStatue" data-l="0"><div class="st-block"></div></div>
+      <div class="y-hill glowable" id="yHill" data-l="0">
+        <div class="h-mound"></div><div class="h-sled"></div>
+      </div>
+      <div class="y-rink glowable" id="yRink" data-l="0"></div>
+    </div>
+
+    <div class="scene" id="sceneBedroom" style="display:none">
+      <div class="bd-floor"></div>
+      <div class="bd-picture glowable" id="bdPicture" data-l="0">
+        <div class="pt-tree"></div><div class="pt-snowman"></div>
+      </div>
+      <div class="bd-shelf" id="bdShelf" data-l="0">
+        <span class="bk b1"></span><span class="bk b2"></span><span class="bk b3"></span>
+        <span class="bk b4"></span><span class="bk b5"></span><span class="bk b6"></span>
+        <div class="bear"></div><div class="sh-board"></div>
+      </div>
+      <div class="bd-lamp glowable" id="bdLamp" data-l="0">
+        <div class="lb-glow"></div><div class="lb-shade"></div><div class="lb-stem"></div><div class="lb-table"></div>
+      </div>
+      <div class="bd-bed glowable" id="bdBed" data-l="0">
+        <div class="head"></div><div class="pillow"></div><div class="blanket"></div>
+        <div class="cat"></div><div class="mattress"></div><div class="frame"></div>
+      </div>
+      <div class="bd-alarm glowable" id="bdAlarm" data-l="0">
+        <div class="al-bell bl1"></div><div class="al-bell bl2"></div>
+        <div class="al-body"></div><div class="al-face"></div><div class="al-hand"></div>
+      </div>
+    </div>
+
+    <div class="scene" id="sceneAttic" style="display:none">
+      <div class="at-roof"></div>
+      <div class="at-beam at-b1"></div><div class="at-beam at-b2"></div>
+      <div class="at-dust"></div>
+      <div class="at-ladder glowable" id="atLadder" data-l="0">
+        <div class="ld-rail lr1"></div><div class="ld-rail lr2"></div>
+        <div class="ld-step ls1"></div><div class="ld-step ls2"></div>
+        <div class="ld-step ls3"></div><div class="ld-step ls4"></div>
+      </div>
+      <div class="at-boxes glowable" id="atBoxes" data-l="0">
+        <div class="bx x3"></div><div class="bx x1"></div><div class="bx x2"></div>
+      </div>
+      <div class="at-toys glowable" id="atToys" data-l="0">
+        <div class="ty t1"></div><div class="ty t2"></div><div class="ty t3"></div><div class="rock"></div>
+      </div>
+      <div class="at-chest glowable" id="atChest" data-l="0">
+        <div class="ch-glow"></div><div class="ch-lid"></div><div class="ch-body"></div><div class="ch-lock"></div>
+      </div>
+    </div>
+
+    <div class="room-bonus" id="roomBonus">Бонус комнат: +0% к доходу</div>
+    <p class="room-note" id="roomNote">Каждый уровень даёт бонус ко всему доходу</p>
+    <div class="shop" id="roomShop"></div>
+    <p class="room-lock-note" id="roomLockNote" style="display:none"></p>
+  </div>
+
+  <div id="panelStats" style="display:none">
+    <div class="stats">
+      <div class="stat"><div class="sl">Кликов по подарку</div><div class="sv" id="stClicks">0</div></div>
+      <div class="stat"><div class="sl">Снежинок заработано</div><div class="sv" id="stEarned">0</div></div>
+      <div class="stat"><div class="sl">Снежинок потрачено</div><div class="sv" id="stSpent">0</div></div>
+      <div class="stat"><div class="sl">Звёзд получено</div><div class="sv gold" id="stStars">0 ⭐</div></div>
+      <div class="stat"><div class="sl">Время в игре</div><div class="sv" id="stTime">—</div></div>
+      <div class="stat"><div class="sl">Лучшее комбо</div><div class="sv" id="stCombo">—</div></div>
+      <div class="stat"><div class="sl">Золотых снежинок поймано</div><div class="sv" id="stGolden">0</div></div>
+      <div class="stat"><div class="sl">Дедов Морозов поймано</div><div class="sv" id="stSanta">0</div></div>
+      <div class="stat"><div class="sl">Уровней в доме</div><div class="sv" id="stRoom">0 / 78</div></div>
+      <div class="stat"><div class="sl">Достижений</div><div class="sv" id="stAchv">0 / 21</div></div>
+    </div>
+  </div>
+
+  <button class="reset" id="reset">Начать заново</button>
+</div>
+
+<script>
+// ---------- снегопад ----------
+const cvs = document.getElementById('snow');
+const ctx = cvs.getContext('2d');
+let flakes = [];
+function resize() { cvs.width = window.innerWidth; cvs.height = window.innerHeight; }
+function mkFlake() {
+  return { x: Math.random()*cvs.width, y: -10, r: 1.4+Math.random()*2.2, vy: 0.4+Math.random()*0.9, vx: 0.2+Math.random()*0.5, a: 0.3+Math.random()*0.6 };
+}
+function drawSnow() {
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  for (const f of flakes) {
+    ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(240,235,210,'+f.a+')'; ctx.fill();
+    f.y+=f.vy; f.x+=Math.sin(f.y/30)*f.vx;
+    if (f.y>cvs.height+8){f.y=-8;f.x=Math.random()*cvs.width;}
+  }
+  requestAnimationFrame(drawSnow);
+}
+window.addEventListener('resize', resize);
+resize();
+const flakeCount = window.matchMedia('(max-width: 560px)').matches ? 45 : 90;
+for (let i=0;i<flakeCount;i++) flakes.push(mkFlake());
+drawSnow();
+
+// ---------- звук ----------
+let audioCtx = null, soundOn = true;
+function tone(freq,start,dur,vol) {
+  if (!audioCtx) return;
+  const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.type='sine'; o.frequency.value=freq;
+  g.gain.setValueAtTime(0.001,start);
+  g.gain.exponentialRampToValueAtTime(vol,start+0.02);
+  g.gain.exponentialRampToValueAtTime(0.001,start+dur);
+  o.start(start); o.stop(start+dur+0.02);
+}
+function playSound(kind) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if (audioCtx.state==='suspended') audioCtx.resume();
+    const t = audioCtx.currentTime;
+    if (kind==='click') tone(880,t,0.07,0.06);
+    else if (kind==='buy') { tone(523,t,0.12,0.1); tone(784,t+0.09,0.15,0.1); }
+    else if (kind==='ach') { tone(660,t,0.12,0.12); tone(880,t+0.1,0.12,0.12); tone(1320,t+0.2,0.22,0.12); }
+    else if (kind==='golden') { [988,1175,1568,2093].forEach((f,i)=>tone(f,t+i*0.06,0.15,0.1)); }
+    else if (kind==='santa') { [659,784,659,523].forEach((f,i)=>tone(f,t+i*0.12,0.16,0.1)); }
+    else if (kind==='ny') { [523,659,784,1047,784,1047].forEach((f,i)=>tone(f,t+i*0.11,0.25,0.12)); }
+  } catch(e) {}
+}
+const soundBtnEl = document.getElementById('soundBtn');
+function renderSound(){ soundBtnEl.textContent = soundOn?'🔊':'🔇'; }
+soundBtnEl.addEventListener('click',()=>{
+  soundOn=!soundOn;
+  try{localStorage.setItem('clickerSound',soundOn?'1':'0');}catch(e){}
+  renderSound(); if(soundOn) playSound('buy');
+});
+try{ if(localStorage.getItem('clickerSound')==='0') soundOn=false; }catch(e){}
+renderSound();
+
+// ---------- игра ----------
+function $(id){ return document.getElementById(id); }
+
+const scoreEl=$('score'), perSecEl=$('perSec'), boostLineEl=$('boostLine'),
+      comboLineEl=$('comboLine'), santaLineEl=$('santaLine'), nyTimerEl=$('nyTimer'),
+      giftEl=$('gift'), starsLineEl=$('starsLine'),
+      dailyBtn=$('dailyBtn'), dailyDescEl=$('dailyDesc'),
+      clickLvlEl=$('clickLvl'), clickBaseEl=$('clickBase'), clickRealEl=$('clickReal'),
+      helperLvlEl=$('helperLvl'), sleighLvlEl=$('sleighLvl'),
+      ballLvlEl=$('ballLvl'), ballMultEl=$('ballMult'),
+      treeLvlEl=$('treeLvl'), chestLvlEl=$('chestLvl'), chestBonusEl=$('chestBonus'),
+      santaLvlEl=$('santaLvl'), santaPowerEl=$('santaPower'),
+      cookLvlEl=$('cookLvl'), cookWinEl=$('cookWin'), cookMaxEl=$('cookMax'),
+      cocoaLvlEl=$('cocoaLvl'), cocoaMultEl=$('cocoaMult'),
+      bellLvlEl=$('bellLvl'), bellBoostEl=$('bellBoost'),
+      buyClick=$('buyClick'), buyHelper=$('buyHelper'), buySleigh=$('buySleigh'),
+      buyBall=$('buyBall'), buyTree=$('buyTree'), buyChest=$('buyChest'),
+      buySanta=$('buySanta'), buyCook=$('buyCook'), buyCocoa=$('buyCocoa'), buyBell=$('buyBell'),
+      resetBtn=$('reset'),
+      roomLineEl=$('roomLine'),
+      roomBonusEl=$('roomBonus'), roomNoteEl=$('roomNote'),
+      roomShopEl=$('roomShop'), roomLockNoteEl=$('roomLockNote'),
+      premStarsEl=$('premStars'), premTotalEl=$('premTotal'), premShopEl=$('premShop'),
+      tabClicker=$('tabClicker'), tabRoom=$('tabRoom'), tabPrem=$('tabPrem'), tabStats=$('tabStats'),
+      panelClicker=$('panelClicker'), panelRoom=$('panelRoom'), panelPrem=$('panelPrem'), panelStats=$('panelStats'),
+      achvBoxEl=$('achvBox'), achvCountEl=$('achvCount'),
+      stClicks=$('stClicks'), stEarned=$('stEarned'), stSpent=$('stSpent'), stStars=$('stStars'),
+      stTime=$('stTime'), stCombo=$('stCombo'), stGolden=$('stGolden'),
+      stSanta=$('stSanta'), stRoom=$('stRoom'), stAchv=$('stAchv');
+
+const SCENES = { living:$('sceneLiving'), kitchen:$('sceneKitchen'), yard:$('sceneYard'), bedroom:$('sceneBedroom'), attic:$('sceneAttic') };
+const RTABS  = { living:$('rtabLiving'), kitchen:$('rtabKitchen'), yard:$('rtabYard'), bedroom:$('rtabBedroom'), attic:$('rtabAttic') };
+
+const CHEST_COST=[3000,25000,150000], CHEST_BONUS=[2000,10000,50000];
+const DAILY_MS = 20*3600*1000;
+
+// ---------- комнаты ----------
+const ROOMS = {
+  living: { name:'Гостиная', icon:'🛋', bonusPer:0.15, unlockFrom:null, unlockLv:0, items:{
+    g:{ name:'💡 Гирлянда', desc:'Лампочки на проводе', prices:[300,900,2700], el:'scGarland' },
+    s:{ name:'🕯 Свечи', desc:'Тёплый свет у стены', prices:[600,1800,5400], el:'scCandle' },
+    w:{ name:'🪟 Окно', desc:'За ним ночь и метель', prices:[1200,3600,10800], el:'scWindow' },
+    c:{ name:'🛋 Кресло', desc:'Табуретка, потом кресло', prices:[2500,7500,22500], el:'scCouch' },
+    t:{ name:'🎄 Ёлка', desc:'Шарики, потом звезда', prices:[4000,12000,36000], el:'scTree' },
+    p:{ name:'🎁 Подарки', desc:'Коробки с лентами', prices:[7000,21000,63000], el:'scPresents' },
+    f:{ name:'🔥 Камин', desc:'Кирпичи, потом живой огонь', prices:[9000,27000,80000], el:'scFire' }
+  }},
+  kitchen: { name:'Кухня', icon:'🍳', bonusPer:0.10, unlockFrom:'living', unlockLv:10, items:{
+    k:{ name:'🔥 Печь', desc:'Печка с живым огнём', prices:[500,1500,4500], el:'kStove' },
+    kt:{ name:'☕ Чайник', desc:'Парит на печке', prices:[1500,4500,13500], el:'kKettle' },
+    ta:{ name:'🍽 Стол', desc:'Пирог и угощения', prices:[3000,9000,27000], el:'kTable' },
+    cl:{ name:'⏰ Часы', desc:'С маятником, как у бабушки', prices:[6000,18000,54000], el:'kClock' },
+    r:{ name:'🧶 Ковёр', desc:'Ковёр на кухонном полу', prices:[10000,30000,90000], el:'kRug' }
+  }},
+  yard: { name:'Двор', icon:'🌲', bonusPer:0.20, unlockFrom:'kitchen', unlockLv:10, items:{
+    ln:{ name:'🏮 Фонарь', desc:'Тёплый свет у дорожки', prices:[2000,6000,18000], el:'yLantern' },
+    hl:{ name:'🛷 Горка', desc:'Со санками наверху', prices:[8000,24000,72000], el:'yHill' },
+    tr:{ name:'🌲 Ели', desc:'Три пушистые ели', prices:[15000,45000,135000], el:'yTrees' },
+    rk:{ name:'⛸ Каток', desc:'Лёд блестит под луной', prices:[25000,75000,225000], el:'yRink' },
+    st:{ name:'❄ Ледяная скульптура', desc:'Алмаз из настоящего льда', prices:[50000,150000,450000], el:'yStatue' }
+  }},
+  bedroom: { name:'Спальня', icon:'🛏', bonusPer:0.25, unlockFrom:'yard', unlockLv:10, items:{
+    b:{ name:'🛏 Кровать', desc:'Матрас, потом одеяло и кот', prices:[1000,3000,9000], el:'bdBed' },
+    l:{ name:'💡 Ночник', desc:'Тёплый свет у кровати', prices:[2000,6000,18000], el:'bdLamp' },
+    sh:{ name:'📚 Полка', desc:'Книги и плюшевый мишка', prices:[5000,15000,45000], el:'bdShelf' },
+    pic:{ name:'🖼 Картина', desc:'Зимний пейзаж в раме', prices:[8000,24000,72000], el:'bdPicture' },
+    al:{ name:'⏰ Будильник', desc:'Звонит, когда пора за снежинками', prices:[12000,36000,108000], el:'bdAlarm' }
+  }},
+  attic: { name:'Чердак', icon:'🪜', bonusPer:0.30, unlockFrom:'bedroom', unlockLv:10, items:{
+    ld:{ name:'🪜 Лестница', desc:'Путь на чердак', prices:[15000,45000,135000], el:'atLadder' },
+    bx:{ name:'📦 Коробки', desc:'Старые ёлочные игрушки', prices:[30000,90000,270000], el:'atBoxes' },
+    ty:{ name:'🧸 Игрушки', desc:'Мячики и плюшевый друг', prices:[60000,180000,540000], el:'atToys' },
+    ch:{ name:'🎁 Тайный сундук', desc:'Что внутри — неизвестно', prices:[100000,300000,900000], el:'atChest' }
+  }}
+};
+const ROOM_KEYS = ['living','kitchen','yard','bedroom','attic'];
+const ROOM_MAX = 3;
+let totalRoomLevelsMax = 0;
+for (const rk of ROOM_KEYS) totalRoomLevelsMax += Object.keys(ROOMS[rk].items).length * ROOM_MAX;
+
+// ---------- премиум ----------
+const PREM_ITEMS = {
+  pboost:  { name:'❄️ Кристальный усилитель', desc:'+25% ко всему доходу за уровень', prices:[3,6,10,15,20], max:5 },
+  pclick:  { name:'🖐 Рука Мидаса', desc:'+50% к силе клика за уровень', prices:[2,4,7,11,16], max:5 },
+  pmagnet: { name:'🧲 Магнит удачи', desc:'Золотая снежинка прилетает на 20% чаще за уровень', prices:[2,4,6,9,12], max:5 },
+  phour:   { name:'⏳ Песочные часы', desc:'Бусты длятся на 10 сек дольше за уровень', prices:[2,4,6,9,12], max:5 },
+  pburst:  { name:'💫 Снежный вихрь', desc:'Мгновенно даёт доход за 15 минут', prices:[5], max:999, repeat:true }
+};
+function premEffectText(pk, lvl) {
+  if (pk==='pboost')  return '+' + (25*lvl) + '% к доходу';
+  if (pk==='pclick')  return '+' + (50*lvl) + '% к клику';
+  if (pk==='pmagnet') return '−' + Math.round((1-Math.pow(0.8,lvl))*100) + '% паузы снежинки';
+  if (pk==='phour')   return '+' + (10*lvl) + ' сек к бустам';
+  if (pk==='pburst')  return 'разовый';
+  return '';
+}
+
+// ---------- состояние ----------
+let score=0, clickLevel=1, helpers=0, sleighs=0, ball=0, tree=0, chest=0;
+let santa=0, cook=0, cocoa=0, bell=0;
+let stars=0, starsTotal=0;
+let prem={ pboost:0, pclick:0, pmagnet:0, phour:0 };
+let clicks=0, goldenCaught=0, santaCaught=0, boostUntil=0, holidayUntil=0;
+let totalEarned=0, totalSpent=0, played=0;
+let lastDaily=0, nyCelebrated=0;
+let combo=0, lastClick=0, comboUntil=0, bestCombo=0;
+let unlocked={};
+let santaAcc=0;
+let rooms={ living:{}, kitchen:{}, yard:{}, bedroom:{}, attic:{} };
+for (const rk of ROOM_KEYS) for (const ik in ROOMS[rk].items) rooms[rk][ik]=0;
+let curRoom='living';
+
+// ---------- математика ----------
+function levelsOf(rk){ let s=0; for (const ik in rooms[rk]) s+=rooms[rk][ik]; return s; }
+function allLevels(){ let s=0; for (const rk of ROOM_KEYS) s+=levelsOf(rk); return s; }
+function roomMult(){ let m=1; for (const rk of ROOM_KEYS) m+=ROOMS[rk].bonusPer*levelsOf(rk); return m; }
+function roomMultPct(){ return Math.round((roomMult()-1)*100); }
+function isRoomOpen(rk){ const R=ROOMS[rk]; return !R.unlockFrom || levelsOf(R.unlockFrom)>=R.unlockLv; }
+function cost(base,n){ return Math.floor(base*Math.pow(1.6,n)); }
+function plural(n,w1,w2,w5){
+  const d10=n%10,d100=n%100;
+  if (d10===1&&d100!==11) return w1;
+  if (d10>=2&&d10<=4&&(d100<12||d100>14)) return w2;
+  return w5;
+}
+function fmt(n){
+  const s=Math.floor(n);
+  if (s>=1e6) return (s/1e6).toFixed(1)+' млн';
+  if (s>=1e4) return Math.floor(s/1e3)+' тыс.';
+  return s.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+}
+function fmtTime(sec){
+  sec=Math.floor(sec);
+  const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+  if (h>0) return h+' ч '+m+' мин';
+  if (m>0) return m+' мин '+s+' сек';
+  return s+' сек';
+}
+function cocoaMult(){ return 1+cocoa*0.25; }
+function comboWindowMs(){ return 1500+cook*250; }
+function comboMaxMult(){ return 3+cook*0.5; }
+function boostDurationMs(){ return 30000+bell*5000+prem.phour*10000; }
+function santaIntervalMs(){ return 4000; }
+function premGlobal(){ return 1+0.25*prem.pboost; }
+function premClickMult(){ return 1+0.5*prem.pclick; }
+function baseClick(){ return clickLevel*(1+ball*0.5)*roomMult()*premClickMult(); }
+function santaPower(){ return baseClick()*(1+santa*0.5); }
+function realClickPower(){ return baseClick()*boostMult()*holidayMult()*comboMult(); }
+function totalPerSec(){ return (helpers*1+sleighs*5+tree*10)*roomMult()*boostMult()*holidayMult()*cocoaMult()*premGlobal(); }
+function boostActive(){ return boostUntil>Date.now(); }
+function boostMult(){ return boostActive()?2:1; }
+function holidayActive(){ return holidayUntil>Date.now(); }
+function holidayMult(){ return holidayActive()?10:1; }
+function comboMult(){ return Math.min(1+combo*0.1,comboMaxMult()); }
+function comboAlive(){ return combo>0&&comboUntil>Date.now(); }
+
+// ---------- достижения ----------
+const ACHIEVEMENTS = [
+  { id:'click1',    name:'Первый шаг',        desc:'Сделать первый клик',        stars:2 },
+  { id:'click100',  name:'Разминка',          desc:'100 кликов',                 stars:2 },
+  { id:'click1000', name:'Мозоль на пальце',  desc:'1 000 кликов',               stars:4 },
+  { id:'helper1',   name:'Помощник',          desc:'Купить первого снеговика',   stars:2 },
+  { id:'sleigh1',   name:'Скорость!',         desc:'Купить первые сани',         stars:3 },
+  { id:'ball1',     name:'Магия',             desc:'Купить снежный шар',         stars:2 },
+  { id:'tree1',     name:'Праздник пришёл',   desc:'Купить ёлку',                stars:3 },
+  { id:'chest1',    name:'Вскрыл сундук',     desc:'Открыть сундук с подарками', stars:3 },
+  { id:'score10k',  name:'Богач',             desc:'Накопить 10 000 снежинок',   stars:3 },
+  { id:'score1m',   name:'Миллионер',         desc:'Накопить 1 000 000 снежинок',stars:8 },
+  { id:'room21',    name:'Новогодняя сказка', desc:'Полностью обставить гостиную',stars:6 },
+  { id:'kfull',     name:'Кухонный порядок',  desc:'Полностью обустроить кухню',  stars:5 },
+  { id:'yfull',     name:'Зимняя сказка',     desc:'Полностью обустроить двор',   stars:6 },
+  { id:'bfull',     name:'Спокойной ночи',    desc:'Полностью обустроить спальню',stars:6 },
+  { id:'afull',     name:'Хранитель чердака', desc:'Полностью обустроить чердак', stars:6 },
+  { id:'home51',    name:'Первый этаж',       desc:'Гостиная, кухня и двор до максимума', stars:8 },
+  { id:'house78',   name:'Весь дом',          desc:'Все пять комнат до максимума', stars:15 },
+  { id:'golden1',   name:'Золотая ловкость',  desc:'Поймать золотую снежинку',    stars:3 },
+  { id:'golden10',  name:'Снежный король',    desc:'Поймать 10 золотых снежинок', stars:8 },
+  { id:'santa1',    name:'Ловец Мороза',      desc:'Поймать Деда Мороза',         stars:5 },
+  { id:'ny2027',    name:'С Новым годом!',    desc:'Встретить Новый год в игре',  stars:10 }
+];
+$('achvTotal').textContent = ACHIEVEMENTS.length;
+
+function checkAchievements() {
+  const lv=levelsOf('living'), kk=levelsOf('kitchen'), yy=levelsOf('yard');
+  const bb=levelsOf('bedroom'), aa=levelsOf('attic');
+  const firstFloor = lv+kk+yy;
+  const conds = {
+    click1:clicks>=1, click100:clicks>=100, click1000:clicks>=1000,
+    helper1:helpers>=1, sleigh1:sleighs>=1, ball1:ball>=1,
+    tree1:tree>=1, chest1:chest>=1,
+    score10k:score>=10000, score1m:score>=1e6,
+    room21:lv>=21, kfull:kk>=15, yfull:yy>=15,
+    bfull:bb>=15, afull:aa>=12,
+    home51:firstFloor>=51, house78:allLevels()>=totalRoomLevelsMax,
+    golden1:goldenCaught>=1, golden10:goldenCaught>=10,
+    santa1:santaCaught>=1,
+    ny2027:nyCelebrated>=nyTarget().getFullYear() && nyCelebrated>0
+  };
+  for (const a of ACHIEVEMENTS) {
+    if (conds[a.id] && !unlocked[a.id]) {
+      unlocked[a.id]=true;
+      stars+=a.stars; starsTotal+=a.stars;
+      showToast('🏆 '+a.name+' (+'+a.stars+' ⭐)');
+      playSound('ach');
+      renderAchievements();
+      save();
+    }
+  }
+}
+function renderAchievements() {
+  let done=0;
+  achvBoxEl.innerHTML='';
+  for (const a of ACHIEVEMENTS) {
+    const div=document.createElement('div');
+    div.className='achv'+(unlocked[a.id]?' done':' locked');
+    div.innerHTML='<div class="an">'+(unlocked[a.id]?'✅ ':'🔒 ')+a.name+'</div>'+
+      '<div class="ad">'+a.desc+'</div><div class="ar">+'+a.stars+' ⭐</div>';
+    if (unlocked[a.id]) done++;
+    achvBoxEl.appendChild(div);
+  }
+  achvCountEl.textContent=done;
+}
+
+// ---------- тост ----------
+function showToast(text) {
+  const old=document.querySelector('.toast');
+  if (old) old.remove();
+  const el=document.createElement('div');
+  el.className='toast'; el.textContent=text;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),3000);
+}
+
+// ---------- Новый год ----------
+function nyTarget() {
+  const now=new Date();
+  let t=new Date(now.getFullYear(),0,1,0,0,0);
+  if (t.getTime()<=now.getTime()) t=new Date(now.getFullYear()+1,0,1,0,0,0);
+  return t;
+}
+function renderNyTimer() {
+  const now=Date.now(), t=nyTarget().getTime();
+  if (now>=t-24*3600*1000 && now<t) {
+    const left=t-now;
+    const h=Math.floor(left/3600000), m=Math.floor((left%3600000)/60000), s=Math.floor((left%60000)/1000);
+    nyTimerEl.textContent='🎆 Скоро Новый год: '+h+' ч '+m+' мин '+s+' сек';
+  } else if (now>=t && now<t+24*3600*1000) {
+    nyTimerEl.textContent='🎄 С Новым годом! 🎆';
+  } else {
+    const left=t-now;
+    const d=Math.floor(left/86400000), h=Math.floor((left%86400000)/3600000), m=Math.floor((left%3600000)/60000);
+    nyTimerEl.textContent='🎆 До Нового года: '+d+' '+plural(d,'день','дня','дней')+' '+h+' ч '+m+' мин';
+  }
+}
+function checkNewYear() {
+  const now=Date.now(), t=nyTarget().getTime();
+  if (now>=t && now<t+24*3600*1000 && nyCelebrated!==nyTarget().getFullYear()) {
+    nyCelebrated=nyTarget().getFullYear();
+    holidayUntil=now+10*60*1000;
+    showToast('🎄🎆 С НОВЫМ ГОДОМ! Салют ×10 к доходу на 10 минут!');
+    playSound('ny');
+    for (let i=0;i<10;i++) setTimeout(spawnFirework,i*450);
+    render(); save(); checkAchievements();
+  }
+}
+function spawnFirework() {
+  const x=8+Math.random()*84, y=8+Math.random()*45;
+  const colors=['#ff5b4a','#ffd23f','#3fd68a','#4ac3ff','#ff7fc2','#b06bff'];
+  for (let i=0;i<26;i++) {
+    const p=document.createElement('div');
+    p.className='fw';
+    p.style.left=x+'vw'; p.style.top=y+'vh';
+    p.style.background=colors[i%colors.length];
+    const ang=Math.random()*Math.PI*2, dist=40+Math.random()*80;
+    p.style.setProperty('--tx',Math.cos(ang)*dist+'px');
+    p.style.setProperty('--ty',Math.sin(ang)*dist+'px');
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1300);
+  }
+}
+
+// ---------- Дед Мороз ----------
+function scheduleSanta() {
+  santaTimer=setTimeout(spawnSanta,70000+Math.random()*80000);
+}
+let santaTimer=null;
+function spawnSanta() {
+  const el=document.createElement('span');
+  el.className='santa';
+  el.innerHTML='<span class="santa-inner">🛷🎅🦌</span>';
+  el.style.top=(60+Math.random()*Math.max(80,window.innerHeight*0.45))+'px';
+  let caught=false;
+  el.addEventListener('click',()=>{
+    if (caught) return;
+    caught=true;
+    santaCaught++;
+    const gain=Math.max(200,Math.floor(totalPerSec()*60),Math.floor(baseClick()*20));
+    score+=gain; totalEarned+=gain;
+    let msg='🎅 Дед Мороз подарил '+fmt(gain)+' снежинок!';
+    if (Math.random()<0.4) {
+      boostUntil=Math.max(boostUntil,Date.now()+20000+prem.phour*10000);
+      msg+=' И ×2 на 20 сек!';
+    }
+    showToast(msg);
+    playSound('santa');
+    const r=el.getBoundingClientRect();
+    popFly('+'+fmt(gain),r.left+30,r.top,'#ff8a7a');
+    el.remove();
+    scheduleSanta();
+    render(); save(); checkAchievements();
+  });
+  el.addEventListener('animationend',()=>{ el.remove(); if(!caught) scheduleSanta(); });
+  document.body.appendChild(el);
+}
+
+// ---------- золотая снежинка ----------
+let goldenTimer=null;
+function scheduleGolden() {
+  clearTimeout(goldenTimer);
+  const wait=(40000+Math.random()*50000)*Math.pow(0.85,bell)*Math.pow(0.8,prem.pmagnet);
+  goldenTimer=setTimeout(spawnGolden,wait);
+}
+function spawnGolden() {
+  const el=document.createElement('span');
+  el.className='golden'; el.textContent='🌟';
+  el.style.top=(70+Math.random()*Math.max(100,window.innerHeight-260))+'px';
+  let caught=false;
+  el.addEventListener('click',()=>{
+    if (caught) return;
+    caught=true;
+    boostUntil=Math.max(boostUntil,Date.now()+boostDurationMs());
+    goldenCaught++;
+    showToast('✨ Золотая снежинка: ×2 к доходу на '+Math.round(boostDurationMs()/1000)+' секунд!');
+    playSound('golden');
+    el.remove();
+    scheduleGolden();
+    render(); save(); checkAchievements();
+  });
+  el.addEventListener('animationend',()=>{ el.remove(); if(!caught) scheduleGolden(); });
+  document.body.appendChild(el);
+}
+
+// ---------- ежедневный подарок ----------
+function dailyReady(){ return Date.now()-lastDaily>=DAILY_MS; }
+function dailyAmount(){ return Math.max(300,Math.floor(totalPerSec()*300+baseClick()*50)); }
+function renderDaily() {
+  if (dailyReady()) {
+    dailyDescEl.textContent='Доступен! Внутри '+fmt(dailyAmount())+' снежинок ❄';
+    dailyBtn.disabled=false; dailyBtn.textContent='Забрать 🎁';
+  } else {
+    const left=DAILY_MS-(Date.now()-lastDaily);
+    dailyDescEl.textContent='Следующий через '+fmtTime(left/1000);
+    dailyBtn.disabled=true; dailyBtn.textContent='Ждём...';
+  }
+}
+dailyBtn.addEventListener('click',()=>{
+  if (!dailyReady()) return;
+  const gain=dailyAmount();
+  score+=gain; totalEarned+=gain; lastDaily=Date.now();
+  showToast('🎁 Ежедневный подарок: +'+fmt(gain)+' снежинок!');
+  playSound('golden');
+  const r=giftEl.getBoundingClientRect();
+  popFly('+'+fmt(gain)+' 🎄',r.left+r.width/2-20,r.top,'#ff8a7a');
+  render(); save(); checkAchievements();
+});
+
+// ---------- рендер ----------
+function render() {
+  clickLvlEl.textContent=clickLevel;
+  clickBaseEl.textContent=clickLevel;
+  ballLvlEl.textContent=ball;
+  ballMultEl.textContent=(1+ball*0.5).toFixed(1);
+  clickRealEl.textContent=fmt(realClickPower());
+  helperLvlEl.textContent=helpers;
+  sleighLvlEl.textContent=sleighs;
+  treeLvlEl.textContent=tree;
+  chestLvlEl.textContent=chest;
+  santaLvlEl.textContent=santa;
+  santaPowerEl.textContent=fmt(santaPower());
+  cookLvlEl.textContent=cook;
+  cookWinEl.textContent=(comboWindowMs()/1000).toFixed(1);
+  cookMaxEl.textContent=comboMaxMult().toFixed(1);
+  cocoaLvlEl.textContent=cocoa;
+  cocoaMultEl.textContent=cocoaMult().toFixed(2);
+  bellLvlEl.textContent=bell;
+  bellBoostEl.textContent=Math.round(boostDurationMs()/1000);
+
+  buyClick.textContent=fmt(cost(25,clickLevel-1))+' ❄';
+  buyHelper.textContent=fmt(cost(50,helpers))+' ❄';
+  buySleigh.textContent=fmt(cost(500,sleighs))+' ❄';
+  buyBall.textContent=fmt(cost(200,ball))+' ❄';
+  buyTree.textContent=fmt(cost(2000,tree))+' ❄';
+  buySanta.textContent=fmt(cost(5000,santa))+' ❄';
+  buyCook.textContent=fmt(cost(3000,cook))+' ❄';
+  buyCocoa.textContent=fmt(cost(8000,cocoa))+' ❄';
+  buyBell.textContent=fmt(cost(6000,bell))+' ❄';
+
+  if (chest<CHEST_COST.length) {
+    chestBonusEl.textContent=fmt(CHEST_BONUS[chest]);
+    buyChest.textContent=fmt(CHEST_COST[chest])+' ❄';
+    buyChest.classList.remove('maxed');
+    buyChest.disabled=score<CHEST_COST[chest];
+  } else {
+    chestBonusEl.textContent='макс.';
+    buyChest.textContent='макс.';
+    buyChest.classList.add('maxed');
+    buyChest.disabled=true;
+  }
+
+  buyClick.disabled=score<cost(25,clickLevel-1);
+  buyHelper.disabled=score<cost(50,helpers);
+  buySleigh.disabled=score<cost(500,sleighs);
+  buyBall.disabled=score<cost(200,ball);
+  buyTree.disabled=score<cost(2000,tree);
+  buySanta.disabled=score<cost(5000,santa);
+  buyCook.disabled=score<cost(3000,cook);
+  buyCocoa.disabled=score<cost(8000,cocoa);
+  buyBell.disabled=score<cost(6000,bell);
+
+  scoreEl.textContent='❄ '+fmt(score);
+  const ps=totalPerSec();
+  perSecEl.textContent=ps>0
+    ? fmt(ps)+' '+plural(Math.round(ps),'снежинка','снежинки','снежинок')+' в секунду'
+    : 'кликай, чтобы получить снежинки';
+
+  let boosts=[];
+  if (boostActive()) boosts.push('✨ ×2: '+Math.ceil((boostUntil-Date.now())/1000)+' сек');
+  if (holidayActive()) boosts.push('🎆 ×10: '+Math.ceil((holidayUntil-Date.now())/1000)+' сек');
+  if (boosts.length) { boostLineEl.style.display=''; boostLineEl.textContent=boosts.join(' · '); }
+  else boostLineEl.style.display='none';
+
+  if (comboAlive()) {
+    comboLineEl.style.display='';
+    comboLineEl.textContent='⚡ Комбо ×'+comboMult().toFixed(1)+' — ещё '+Math.ceil((comboUntil-Date.now())/1000)+' сек';
+  } else comboLineEl.style.display='none';
+
+  if (santa>0) {
+    santaLineEl.style.display='';
+    santaLineEl.textContent='⭐ Санта помогает: +'+fmt(santaPower())+' ❄ каждые 4 сек';
+  } else santaLineEl.style.display='none';
+
+  roomLineEl.textContent='Комнаты: +'+roomMultPct()+'% к доходу'+(prem.pboost>0?' · премиум +'+(25*prem.pboost)+'%':'');
+  starsLineEl.textContent='Звёзды: '+stars+' ⭐';
+  renderDaily();
+}
+
+function renderStats() {
+  stClicks.textContent=fmt(clicks);
+  stEarned.textContent=fmt(totalEarned);
+  stSpent.textContent=fmt(totalSpent);
+  stStars.textContent=starsTotal+' ⭐';
+  stTime.textContent=fmtTime(played);
+  stCombo.textContent=bestCombo>=5?'×'+Math.min(1+bestCombo*0.1,comboMaxMult()).toFixed(1)+' ('+bestCombo+' кликов)':'—';
+  stGolden.textContent=goldenCaught;
+  stSanta.textContent=santaCaught;
+  stRoom.textContent=allLevels()+' / '+totalRoomLevelsMax;
+  let done=0;
+  for (const a of ACHIEVEMENTS) if (unlocked[a.id]) done++;
+  stAchv.textContent=done+' / '+ACHIEVEMENTS.length;
+}
+
+// ---------- премиум-магазин ----------
+let premBuilt=false;
+const premRefs={};
+function buildPremShop() {
+  if (premBuilt) { updatePremShop(); return; }
+  premShopEl.innerHTML='';
+  for (const pk in PREM_ITEMS) {
+    const it=PREM_ITEMS[pk];
+    const div=document.createElement('div');
+    div.className='item';
+    const info=document.createElement('div');
+    info.className='info';
+    const name=document.createElement('div');
+    name.className='name';
+    name.textContent=it.name+' — ур. ';
+    const lvlSpan=document.createElement('span');
+    lvlSpan.textContent=prem[pk];
+    name.appendChild(lvlSpan);
+    if (it.repeat) name.appendChild(document.createTextNode(' (можно много раз)'));
+    else name.appendChild(document.createTextNode('/'+it.max));
+    const desc=document.createElement('div');
+    desc.className='desc'; desc.textContent=it.desc;
+    const eff=document.createElement('div');
+    eff.className='eff';
+    info.appendChild(name); info.appendChild(desc); info.appendChild(eff);
+    const btn=document.createElement('button');
+    btn.className='prem'; btn.dataset.pk=pk;
+    div.appendChild(info); div.appendChild(btn);
+    premShopEl.appendChild(div);
+    premRefs[pk]={ btn:btn, lvlSpan:lvlSpan, eff:eff };
+  }
+  premBuilt=true;
+  updatePremShop();
+}
+function updatePremShop() {
+  premStarsEl.textContent='⭐ '+fmt(stars);
+  premTotalEl.textContent=fmt(starsTotal);
+  for (const pk in premRefs) {
+    const it=PREM_ITEMS[pk], lvl=prem[pk], r=premRefs[pk];
+    r.lvlSpan.textContent=lvl;
+    r.eff.textContent='Сейчас: '+premEffectText(pk,lvl);
+    if (!it.repeat && lvl>=it.max) {
+      r.btn.textContent='макс.'; r.btn.disabled=true; r.btn.classList.add('maxed');
+    } else {
+      r.btn.textContent=it.prices[Math.min(lvl,it.prices.length-1)]+' ⭐';
+      r.btn.disabled=stars<it.prices[Math.min(lvl,it.prices.length-1)];
+      r.btn.classList.remove('maxed');
+    }
+  }
+}
+premShopEl.addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-pk]');
+  if (!btn) return;
+  const pk=btn.dataset.pk, it=PREM_ITEMS[pk], lvl=prem[pk];
+  if (!it.repeat && lvl>=it.max) return;
+  const c=it.prices[Math.min(lvl,it.prices.length-1)];
+  if (stars<c) return;
+  stars-=c;
+  if (pk==='pburst') {
+    const gain=Math.max(500,Math.floor(totalPerSec()*900));
+    score+=gain; totalEarned+=gain;
+    showToast('💫 Снежный вихрь: +'+fmt(gain)+' снежинок!');
+    playSound('golden');
+    const r=giftEl.getBoundingClientRect();
+    popFly('❄ +'+fmt(gain),r.left+r.width/2-20,r.top,'#bfe3f2');
+  } else {
+    prem[pk]++;
+    showToast('⭐ '+it.name+': уровень '+prem[pk]+'!');
+    playSound('buy');
+    if (pk==='pmagnet') scheduleGolden();
+  }
+  render(); updatePremShop(); save(); checkAchievements();
+});
+
+// ---------- магазин комнат ----------
+let shopBuiltFor=null;
+const shopRefs={};
+function buildShop() {
+  if (!isRoomOpen(curRoom)) {
+    roomShopEl.innerHTML='';
+    shopBuiltFor=null;
+    for (const k in shopRefs) delete shopRefs[k];
+    roomLockNoteEl.style.display='';
+    const R=ROOMS[curRoom];
+    const from=ROOMS[R.unlockFrom];
+    roomLockNoteEl.textContent='🔒 '+R.name+' откроется, когда в «'+from.name+'» наберётся '+R.unlockLv+' уровней. Сейчас: '+levelsOf(R.unlockFrom)+'.';
+    return;
+  }
+  roomLockNoteEl.style.display='none';
+  if (shopBuiltFor===curRoom) { updateShop(); return; }
+  roomShopEl.innerHTML='';
+  for (const k in shopRefs) delete shopRefs[k];
+  for (const ik in ROOMS[curRoom].items) {
+    const it=ROOMS[curRoom].items[ik];
+    const div=document.createElement('div');
+    div.className='item';
+    const info=document.createElement('div');
+    info.className='info';
+    const name=document.createElement('div');
+    name.className='name';
+    name.textContent=it.name+' — ур. ';
+    const lvlSpan=document.createElement('span');
+    lvlSpan.textContent=rooms[curRoom][ik];
+    name.appendChild(lvlSpan);
+    name.appendChild(document.createTextNode('/'+ROOM_MAX));
+    const desc=document.createElement('div');
+    desc.className='desc'; desc.textContent=it.desc;
+    info.appendChild(name); info.appendChild(desc);
+    const btn=document.createElement('button');
+    btn.dataset.rk=curRoom; btn.dataset.ik=ik;
+    div.appendChild(info); div.appendChild(btn);
+    roomShopEl.appendChild(div);
+    shopRefs[ik]={ btn:btn, lvlSpan:lvlSpan };
+  }
+  shopBuiltFor=curRoom;
+  updateShop();
+}
+function updateShop() {
+  for (const ik in shopRefs) {
+    const it=ROOMS[curRoom].items[ik], lvl=rooms[curRoom][ik], r=shopRefs[ik];
+    r.lvlSpan.textContent=lvl;
+    if (lvl>=ROOM_MAX) {
+      r.btn.textContent='макс.'; r.btn.disabled=true; r.btn.classList.add('maxed');
+    } else {
+      r.btn.textContent=fmt(it.prices[lvl])+' ❄';
+      r.btn.disabled=score<it.prices[lvl];
+      r.btn.classList.remove('maxed');
+    }
+  }
+}
+function renderRoom() {
+  for (const rk of ROOM_KEYS) SCENES[rk].style.display=(rk===curRoom?'':'none');
+  for (const rk of ROOM_KEYS) {
+    for (const ik in ROOMS[rk].items) {
+      const el=$(ROOMS[rk].items[ik].el);
+      if (el) el.dataset.l=rooms[rk][ik];
+    }
+  }
+  for (const rk of ROOM_KEYS) {
+    const R=ROOMS[rk], open=isRoomOpen(rk);
+    RTABS[rk].disabled=!open;
+    RTABS[rk].textContent=(open?'':'🔒 ')+R.icon+' '+R.name;
+    RTABS[rk].classList.toggle('active',rk===curRoom);
+  }
+  buildShop();
+  let parts=[];
+  for (const rk of ROOM_KEYS) parts.push(ROOMS[rk].name+' +'+Math.round(ROOMS[rk].bonusPer*levelsOf(rk)*100)+'%');
+  roomBonusEl.textContent='Бонус комнат: +'+roomMultPct()+'% к доходу (уровней: '+allLevels()+' из '+totalRoomLevelsMax+')';
+  roomNoteEl.textContent=parts.join(' · ');
+}
+roomShopEl.addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-rk]');
+  if (!btn) return;
+  const rk=btn.dataset.rk, ik=btn.dataset.ik;
+  const lvl=rooms[rk][ik];
+  if (lvl>=ROOM_MAX) return;
+  const c=ROOMS[rk].items[ik].prices[lvl];
+  if (score<c) return;
+  const openBefore={};
+  for (const key of ROOM_KEYS) openBefore[key]=isRoomOpen(key);
+  score-=c; totalSpent+=c; rooms[rk][ik]++;
+  for (const key of ROOM_KEYS) {
+    if (!openBefore[key] && isRoomOpen(key)) {
+      showToast('🏠 Открыта комната: '+ROOMS[key].name+'!');
+      playSound('ach');
+    }
+  }
+  popFly('+'+roomMultPct()+'% дохода 🏠',giftEl.getBoundingClientRect().left+30,giftEl.getBoundingClientRect().top+30,'#ffd23f');
+  playSound('buy');
+  render(); renderRoom(); save(); checkAchievements();
+});
+for (const rk of ROOM_KEYS) {
+  RTABS[rk].addEventListener('click',()=>{
+    if (!isRoomOpen(rk)) {
+      showToast('🔒 Обустрой «'+ROOMS[ROOMS[rk].unlockFrom].name+'» до '+ROOMS[rk].unlockLv+' уровней');
+      return;
+    }
+    curRoom=rk; renderRoom();
+  });
+}
+
+// ---------- вкладки ----------
+function showTab(which) {
+  tabClicker.classList.toggle('active',which==='clicker');
+  tabRoom.classList.toggle('active',which==='room');
+  tabPrem.classList.toggle('active',which==='prem');
+  tabStats.classList.toggle('active',which==='stats');
+  panelClicker.style.display=which==='clicker'?'':'none';
+  panelRoom.style.display=which==='room'?'':'none';
+  panelPrem.style.display=which==='prem'?'':'none';
+  panelStats.style.display=which==='stats'?'':'none';
+  if (which==='room') { if (!isRoomOpen(curRoom)) curRoom='living'; renderRoom(); }
+  if (which==='prem') buildPremShop();
+  if (which==='stats') renderStats();
+}
+tabClicker.addEventListener('click',()=>showTab('clicker'));
+tabRoom.addEventListener('click',()=>showTab('room'));
+tabPrem.addEventListener('click',()=>showTab('prem'));
+tabStats.addEventListener('click',()=>showTab('stats'));
+
+// ---------- сохранение ----------
+function save() {
+  try {
+    localStorage.setItem('clickerSave',JSON.stringify({
+      s:Math.floor(score), c:clickLevel, h:helpers, sl:sleighs,
+      b:ball, t:tree, ch:chest,
+      sa:santa, ck:cook, cc:cocoa, bl:bell,
+      st:Math.floor(stars), stt:Math.floor(starsTotal), pm:prem,
+      r:rooms, k:clicks, gc:goldenCaught, sc:santaCaught, un:unlocked,
+      te:Math.floor(totalEarned), ts:Math.floor(totalSpent),
+      pt:Math.floor(played), bc:bestCombo,
+      ld:lastDaily, ny:nyCelebrated
+    }));
+  } catch(e) {}
+}
+function load() {
+  try {
+    const raw=localStorage.getItem('clickerSave');
+    if (!raw) return;
+    const d=JSON.parse(raw);
+    if (typeof d.s==='number') score=d.s;
+    if (typeof d.c==='number'&&d.c>=1) clickLevel=d.c;
+    if (typeof d.h==='number') helpers=d.h;
+    if (typeof d.sl==='number') sleighs=d.sl;
+    if (typeof d.b==='number') ball=d.b;
+    if (typeof d.t==='number') tree=d.t;
+    if (typeof d.ch==='number') chest=d.ch;
+    if (typeof d.sa==='number') santa=d.sa;
+    if (typeof d.ck==='number') cook=d.ck;
+    if (typeof d.cc==='number') cocoa=d.cc;
+    if (typeof d.bl==='number') bell=d.bl;
+    if (typeof d.st==='number') stars=d.st;
+    if (typeof d.stt==='number') starsTotal=d.stt;
+    if (d.pm&&typeof d.pm==='object') {
+      for (const pk in prem) if (typeof d.pm[pk]==='number') prem[pk]=d.pm[pk];
+    }
+    if (d.r&&typeof d.r==='object') {
+      if (typeof d.r.g==='number'&&!d.r.living) d.r={ living:d.r };
+      for (const rk of ROOM_KEYS) {
+        if (d.r[rk]&&typeof d.r[rk]==='object') {
+          for (const ik in rooms[rk]) {
+            if (typeof d.r[rk][ik]==='number') rooms[rk][ik]=Math.min(ROOM_MAX,Math.max(0,d.r[rk][ik]));
+          }
+        }
+      }
+    }
+    if (typeof d.k==='number') clicks=d.k;
+    if (typeof d.gc==='number') goldenCaught=d.gc;
+    if (typeof d.sc==='number') santaCaught=d.sc;
+    if (d.un&&typeof d.un==='object') unlocked=d.un;
+    if (typeof d.te==='number') totalEarned=d.te;
+    if (typeof d.ts==='number') totalSpent=d.ts;
+    if (typeof d.pt==='number') played=d.pt;
+    if (typeof d.bc==='number') bestCombo=d.bc;
+    if (typeof d.ld==='number') lastDaily=d.ld;
+    if (typeof d.ny==='number') nyCelebrated=d.ny;
+  } catch(e) {}
+}
+
+// ---------- эффекты ----------
+function popFly(text,x,y,color) {
+  const el=document.createElement('span');
+  el.className='fly';
+  el.style.color=color;
+  el.style.textShadow='0 0 12px '+color;
+  el.textContent=text;
+  el.style.left=x+'px'; el.style.top=y+'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1000);
+}
+
+function clickGift(e) {
+  const now=Date.now();
+  if (now-lastClick<=comboWindowMs()) {
+    combo++; comboUntil=now+comboWindowMs();
+    if (combo>bestCombo) bestCombo=combo;
+  } else {
+    combo=1; comboUntil=now+comboWindowMs();
+  }
+  lastClick=now;
+  const p=realClickPower();
+  score+=p; totalEarned+=p; clicks++;
+  const r=giftEl.getBoundingClientRect();
+  const x=(e&&e.clientX)?e.clientX:r.left+r.width/2;
+  const y=(e&&e.clientY)?e.clientY:r.top;
+  popFly('+'+fmt(p),x-10,y,comboMult()>1.5?'#ff7fc2':'#7fd8ff');
+  playSound('click');
+  render(); save(); checkAchievements();
+}
+giftEl.addEventListener('click',clickGift);
+giftEl.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' ') clickGift(e); });
+
+// ---------- покупки ----------
+function buy(base,count,apply) {
+  const c=cost(base,count);
+  if (score<c) return;
+  score-=c; totalSpent+=c; apply();
+  playSound('buy');
+  render(); save(); checkAchievements();
+}
+buyClick.addEventListener('click',()=>buy(25,clickLevel-1,()=>clickLevel++));
+buyHelper.addEventListener('click',()=>buy(50,helpers,()=>helpers++));
+buySleigh.addEventListener('click',()=>buy(500,sleighs,()=>sleighs++));
+buyBall.addEventListener('click',()=>buy(200,ball,()=>ball++));
+buyTree.addEventListener('click',()=>buy(2000,tree,()=>tree++));
+buySanta.addEventListener('click',()=>buy(5000,santa,()=>santa++));
+buyCook.addEventListener('click',()=>buy(3000,cook,()=>cook++));
+buyCocoa.addEventListener('click',()=>buy(8000,cocoa,()=>cocoa++));
+buyBell.addEventListener('click',()=>buy(6000,bell,()=>bell++));
+buyChest.addEventListener('click',()=>{
+  if (chest>=CHEST_COST.length) return;
+  const c=CHEST_COST[chest];
+  if (score<c) return;
+  score-=c; totalSpent+=c;
+  score+=CHEST_BONUS[chest]; totalEarned+=CHEST_BONUS[chest];
+  popFly('+'+fmt(CHEST_BONUS[chest])+' 🎁',giftEl.getBoundingClientRect().left+30,giftEl.getBoundingClientRect().top+30,'#ff5b4a');
+  chest++;
+  playSound('buy');
+  render(); save(); checkAchievements();
+});
+
+// ---------- сброс ----------
+resetBtn.addEventListener('click',()=>{
+  if (!confirm('Точно начать заново? Весь прогресс исчезнет.')) return;
+  score=0; clickLevel=1; helpers=0; sleighs=0; ball=0; tree=0; chest=0;
+  santa=0; cook=0; cocoa=0; bell=0;
+  stars=0; starsTotal=0;
+  prem={ pboost:0, pclick:0, pmagnet:0, phour:0 };
+  clicks=0; goldenCaught=0; santaCaught=0; boostUntil=0; holidayUntil=0; unlocked={};
+  totalEarned=0; totalSpent=0; played=0;
+  combo=0; lastClick=0; comboUntil=0; bestCombo=0;
+  santaAcc=0; lastDaily=0; nyCelebrated=0;
+  for (const rk of ROOM_KEYS) for (const ik in rooms[rk]) rooms[rk][ik]=0;
+  curRoom='living';
+  try { localStorage.removeItem('clickerSave'); } catch(e) {}
+  render(); renderRoom(); renderAchievements(); renderStats(); updatePremShop();
+});
+
+// ---------- игровые интервалы ----------
+setInterval(()=>{
+  const ps=totalPerSec();
+  played+=0.1;
+  if (ps>0) {
+    score+=ps/10; totalEarned+=ps/10;
+    render();
+    if (panelRoom.style.display==='') renderRoom();
+    if (Math.floor(score)%100===0) save();
+  }
+  if (santa>0) {
+    santaAcc+=0.1;
+    if (santaAcc>=santaIntervalMs()/1000) {
+      santaAcc=0;
+      const p=santaPower();
+      score+=p; totalEarned+=p;
+      const r=giftEl.getBoundingClientRect();
+      popFly('⭐ +'+fmt(p),r.left+r.width/2-10,r.top+20,'#7fd8a0');
+      render(); save(); checkAchievements();
+    }
+  }
+  if (boostActive()||comboAlive()) render();
+  if (!comboAlive()&&combo>0) combo=0;
+  if (panelStats.style.display==='') renderStats();
+},100);
+
+setInterval(()=>{
+  renderNyTimer();
+  checkNewYear();
+  renderDaily();
+},1000);
+
+window.addEventListener('beforeunload',save);
+
+// ---------- старт ----------
+load();
+render();
+renderRoom();
+renderAchievements();
+renderStats();
+renderNyTimer();
+renderDaily();
+scheduleGolden();
+scheduleSanta();
+</script>
+</body>
+</html>
