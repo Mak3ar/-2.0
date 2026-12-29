@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний кликер</title>
+<style>
+* { box-sizing: border-box; user-select: none; }
+body {
+  margin: 0; min-height: 100vh; font-family: Georgia, serif;
+  background: #0a0d1a; color: #f0e6c8; overflow-x: hidden;
+  background-image: radial-gradient(circle at 15% 20%, #2a3a6e 0 8%, transparent 9%),
+                    radial-gradient(circle at 85% 80%, #4a2a5e 0 10%, transparent 11%);
+}
+#snow { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.garland {
+  position: fixed; top: 0; left: 0; right: 0; height: 34px; z-index: 30;
+  display: flex; align-items: center; justify-content: center; gap: 14px; padding-top: 8px;
+}
+.bulb {
+  width: 16px; height: 22px; border-radius: 50% 50% 40% 40%;
+  box-shadow: 0 0 12px rgba(255,255,255,0.35);
+  animation: blink 2.6s ease-in-out infinite;
+}
+.bulb:nth-child(1) { background: #ff5b4a; animation-delay: 0s;   animation-duration: 2.2s; }
+.bulb:nth-child(2) { background: #ffd23f; animation-delay: .35s; animation-duration: 2.9s; }
+.bulb:nth-child(3) { background: #3fd68a; animation-delay: .7s;  animation-duration: 2.4s; }
+.bulb:nth-child(4) { background: #4ac3ff; animation-delay: 1.05s;animation-duration: 3.1s; }
+.bulb:nth-child(5) { background: #ff7fc2; animation-delay: 1.4s; animation-duration: 2.6s; }
+.bulb:nth-child(6) { background: #b06bff; animation-delay: 1.75s;animation-duration: 2.8s; }
+@keyframes blink {
+  0%,100% { opacity: .35; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-4px); }
+}
+.wrap {
+  position: relative; z-index: 5; max-width: 560px; margin: 56px auto;
+  padding: 30px 28px 36px; text-align: center;
+  background: linear-gradient(160deg, #1d2440, #141a33);
+  border: 1px solid rgba(240,230,200,0.22); border-radius: 26px;
+  box-shadow: 0 26px 66px rgba(0,0,0,0.55);
+}
+h1 {
+  font-size: 34px; margin: 0 0 2px; letter-spacing: 2px;
+  background: linear-gradient(120deg, #ffd23f, #d8a44c);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cap { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #d8a44c; margin: 0 0 14px; font-family: system-ui, sans-serif; }
+.head-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.tab {
+  font-family: system-ui, sans-serif; font-size: 15px; font-weight: 600;
+  padding: 9px 20px; border-radius: 999px; cursor: pointer;
+  background: rgba(255,255,255,0.06); color: #b8b0c8;
+  border: 1px solid rgba(240,230,200,0.18); transition: background .2s, color .2s;
+}
+.tab.active { background: rgba(255,210,63,0.16); color: #ffd23f; border-color: rgba(255,210,63,0.5); }
+#soundBtn {
+  font-size: 20px; cursor: pointer; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(240,230,200,0.18); border-radius: 999px;
+  width: 42px; height: 42px; line-height: 1; color: #b8b0c8; transition: background .2s;
+}
+#soundBtn:hover { background: rgba(255,210,63,0.12); }
+#score {
+  font-size: 52px; font-weight: 700; color: #7fd8ff; line-height: 1.15;
+  text-shadow: 0 0 26px rgba(127,216,255,0.45);
+  font-family: system-ui, sans-serif;
+}
+#perSec { color: #b8b0c8; font-family: system-ui, sans-serif; font-size: 15px; margin-top: 4px; }
+#boostLine {
+  margin-top: 6px; font-family: system-ui, sans-serif; font-size: 15px; font-weight: 700;
+  color: #ffd23f; text-shadow: 0 0 14px rgba(255,210,63,0.6); display: none;
+}
+#comboLine {
+  margin-top: 4px; font-family: system-ui, sans-serif; font-size: 15px; font-weight: 700;
+  color: #ff7fc2; text-shadow: 0 0 14px rgba(255,127,194,0.5); display: none;
+}
+.room-line { margin-top: 8px; font-family: system-ui, sans-serif; font-size: 13px; color: #ffd23f; }
+.gift-zone { margin: 26px 0 10px; }
+#gift {
+  font-size: 110px; line-height: 1; cursor: pointer; display: inline-block;
+  filter: drop-shadow(0 10px 26px rgba(0,0,0,0.55));
+  transition: transform .08s;
+  animation: sway 3s ease-in-out infinite;
+}
+#gift:active { transform: scale(.88) rotate(-4deg); }
+@keyframes sway {
+  0%,100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.fly {
+  position: absolute; pointer-events: none; font-family: system-ui, sans-serif;
+  font-weight: 700; color: #ffd23f; text-shadow: 0 0 12px rgba(255,210,63,0.6);
+  animation: flyUp 1s ease-out forwards; z-index: 6;
+}
+@keyframes flyUp {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-90px) scale(1.25); }
+}
+.golden {
+  position: fixed; left: 0; z-index: 50; cursor: pointer; font-size: 52px; line-height: 1;
+  filter: drop-shadow(0 0 16px #ffd23f);
+  animation: flyAcross 9s linear forwards;
+}
+@keyframes flyAcross {
+  from { transform: translateX(-70px); }
+  to   { transform: translateX(calc(100vw + 70px)); }
+}
+.toast {
+  position: fixed; top: 46px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(160deg, #2a3a5e, #1d2440);
+  border: 1px solid #ffd23f; color: #ffd23f;
+  font-family: system-ui, sans-serif; font-size: 15px; font-weight: 600;
+  padding: 12px 22px; border-radius: 999px; z-index: 60; white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  animation: toastIn .3s ease-out;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, -12px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+.shop {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px; margin-top: 18px;
+}
+.item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(240,230,200,0.18);
+  border-radius: 16px; padding: 12px 14px; text-align: left;
+  font-family: system-ui, sans-serif; width: 100%;
+}
+.item .info { flex: 1; }
+.item .name { font-weight: 600; font-size: 16px; }
+.item .desc { color: #9a92b4; font-size: 13px; margin-top: 2px; }
+.item button {
+  font-family: system-ui, sans-serif; font-size: 15px; font-weight: 600;
+  padding: 10px 14px; border: none; border-radius: 999px; cursor: pointer;
+  background: radial-gradient(circle at 30% 25%, #7fd8a0, #3fa870); color: #0c1a12;
+  white-space: nowrap; transition: transform .1s, filter .2s;
+}
+.item button:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.item button:disabled { opacity: .4; cursor: default; }
+.item button.maxed { background: rgba(255,255,255,0.12); color: #c9b88a; }
+.achv-title {
+  margin-top: 24px; font-family: system-ui, sans-serif; font-size: 16px; font-weight: 700;
+  color: #d8a44c; letter-spacing: 1px;
+}
+.achvs {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px; margin-top: 10px; text-align: left;
+}
+.achv {
+  padding: 10px 12px; border-radius: 12px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(240,230,200,0.15);
+  font-family: system-ui, sans-serif; font-size: 13px;
+}
+.achv .an { font-weight: 600; font-size: 14px; }
+.achv .ad { color: #9a92b4; margin-top: 2px; }
+.achv.locked { opacity: .45; }
+.achv.done { border-color: rgba(255,210,63,0.5); background: rgba(255,210,63,0.08); }
+.stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px;
+  font-family: system-ui, sans-serif; text-align: left;
+}
+.stat {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(240,230,200,0.15);
+  border-radius: 14px; padding: 12px 14px;
+}
+.stat .sl { color: #9a92b4; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+.stat .sv { color: #f0e6c8; font-size: 20px; font-weight: 700; margin-top: 3px; }
+.reset {
+  margin-top: 18px; font-family: system-ui, sans-serif; font-size: 13px;
+  color: #8a82a0; background: none; border: none; cursor: pointer; text-decoration: underline;
+}
+.reset:hover { color: #ff6b5a; }
+
+/* ================= КОМНАТА (CSS-сцена) ================= */
+.scene {
+  position: relative; height: 260px; border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(240,230,200,0.18);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 6px, transparent 6px 26px),
+    linear-gradient(#2e3a60, #1a2138);
+}
+.scene .floor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 26%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0 2px, transparent 2px 46px),
+    linear-gradient(#3a2f22, #241c13);
+  border-top: 3px solid #56432c;
+}
+/* --- гирлянда --- */
+.sc-garland {
+  position: absolute; left: 5%; right: 5%; top: 6px; height: 26px;
+  display: flex; justify-content: space-around; align-items: flex-start;
+}
+.sc-garland::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 2px;
+  background: rgba(240,230,200,0.3); border-radius: 2px;
+}
+.sc-garland span {
+  width: 12px; height: 16px; margin-top: 7px; position: relative;
+  border-radius: 50% 50% 45% 45%;
+  background: #6a6a78;
+  animation: blink 2.4s ease-in-out infinite;
+}
+.sc-garland span:nth-child(1) { animation-delay: 0s; }
+.sc-garland span:nth-child(2) { animation-delay: .4s; }
+.sc-garland span:nth-child(3) { animation-delay: .8s; }
+.sc-garland span:nth-child(4) { animation-delay: 1.2s; }
+.sc-garland span:nth-child(5) { animation-delay: 1.6s; }
+.sc-garland span:nth-child(6) { animation-delay: 2s; }
+.sc-garland[data-l="0"] span { visibility: hidden; }
+.sc-garland[data-l="1"] span { background: #6a6a78; filter: grayscale(1); }
+.sc-garland[data-l="2"] span:nth-child(1) { background: #ff5b4a; }
+.sc-garland[data-l="2"] span:nth-child(2) { background: #ffd23f; }
+.sc-garland[data-l="2"] span:nth-child(3) { background: #3fd68a; }
+.sc-garland[data-l="2"] span:nth-child(4) { background: #4ac3ff; }
+.sc-garland[data-l="2"] span:nth-child(5) { background: #ff7fc2; }
+.sc-garland[data-l="2"] span:nth-child(6) { background: #b06bff; }
+.sc-garland[data-l="3"] span:nth-child(1) { background: #ff5b4a; }
+.sc-garland[data-l="3"] span:nth-child(2) { background: #ffd23f; }
+.sc-garland[data-l="3"] span:nth-child(3) { background: #3fd68a; }
+.sc-garland[data-l="3"] span:nth-child(4) { background: #4ac3ff; }
+.sc-garland[data-l="3"] span:nth-child(5) { background: #ff7fc2; }
+.sc-garland[data-l="3"] span:nth-child(6) { background: #b06bff; }
+.sc-garland[data-l="3"] span { box-shadow: 0 0 14px currentColor; }
+.sc-garland span { color: #ffd23f; }
+/* --- окно --- */
+.sc-window {
+  position: absolute; right: 6%; top: 8%; width: 110px; height: 74px;
+  border: 6px solid #6b543a; border-radius: 6px;
+  background: linear-gradient(#0c1440, #1c2a5e);
+  overflow: hidden; transition: opacity .3s, filter .3s;
+}
+.sc-window::before {
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 5px;
+  margin-left: -2.5px; background: #6b543a;
+}
+.sc-window::after {
+  content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 5px;
+  margin-top: -2.5px; background: #6b543a;
+}
+.sc-window .moon {
+  position: absolute; top: 8px; right: 10px; width: 16px; height: 16px;
+  border-radius: 50%; background: #f4ead0;
+  box-shadow: 0 0 12px rgba(244,234,208,0.8);
+}
+.sc-window .wsnow {
+  position: absolute; left: 0; right: 0; top: -60px; bottom: -60px;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.9) 99%, transparent),
+    radial-gradient(2px 2px at 60% 10%, rgba(255,255,255,0.75) 99%, transparent),
+    radial-gradient(2px 2px at 85% 45%, rgba(255,255,255,0.65) 99%, transparent);
+  background-size: 56px 56px;
+  animation: wsnowfall 4.5s linear infinite;
+}
+@keyframes wsnowfall { to { transform: translateY(56px); } }
+.sc-window .wsill {
+  position: absolute; left: -8px; right: -8px; bottom: -12px; height: 12px;
+  background: #57452f; border-radius: 3px;
+}
+.sc-window[data-l="0"] { opacity: 0; }
+.sc-window[data-l="1"] { filter: brightness(0.55) grayscale(0.6); }
+.sc-window[data-l="3"] { box-shadow: 0 0 26px rgba(255,210,63,0.4); }
+/* --- камин --- */
+.sc-fire {
+  position: absolute; right: 14%; bottom: 24%; width: 120px; height: 96px;
+  transition: opacity .3s;
+}
+.sc-fire .f-body {
+  position: absolute; inset: 0; border-radius: 6px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.2) 0 2px, transparent 2px 22px),
+    linear-gradient(#8a4a35, #6e3a29);
+  box-shadow: inset 0 -6px 10px rgba(0,0,0,0.35);
+}
+.sc-fire .f-box {
+  position: absolute; left: 22px; right: 22px; bottom: 0; height: 42px;
+  background: #120c08; border-radius: 6px 6px 0 0;
+}
+.sc-fire .logs {
+  position: absolute; left: 50%; bottom: 4px; width: 52px; height: 8px;
+  margin-left: -26px; background: #4a2f18; border-radius: 4px;
+}
+.sc-fire .logs::after {
+  content: ''; position: absolute; left: 6px; top: -6px; width: 40px; height: 6px;
+  background: #5a3a20; border-radius: 3px; transform: rotate(-4deg);
+}
+.sc-fire .flame {
+  position: absolute; bottom: 8px; width: 14px; border-radius: 50% 50% 30% 30%;
+  background: linear-gradient(#ffd23f, #ff6b2a);
+  transform-origin: 50% 100%; opacity: 0; transition: opacity .4s, height .3s;
+  animation: flick .7s ease-in-out infinite alternate;
+}
+.sc-fire .f1 { left: 46px; height: 24px; animation-delay: 0s; }
+.sc-fire .f2 { left: 32px; height: 17px; animation-delay: .25s; }
+.sc-fire .f3 { left: 62px; height: 16px; animation-delay: .5s; }
+@keyframes flick {
+  from { transform: scaleY(0.85) scaleX(1); }
+  to   { transform: scaleY(1.18) scaleX(0.9); }
+}
+.sc-fire .f-glow {
+  position: absolute; inset: -18px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,150,50,0.35), transparent 65%);
+  opacity: 0; transition: opacity .4s; pointer-events: none;
+}
+.sc-fire[data-l="0"] { opacity: 0; }
+.sc-fire[data-l="1"] { opacity: 1; }
+.sc-fire[data-l="1"] .f-body { filter: brightness(0.75); }
+.sc-fire[data-l="2"] .flame, .sc-fire[data-l="3"] .flame { opacity: 1; }
+.sc-fire[data-l="3"] .flame { height: 28px; }
+.sc-fire[data-l="3"] .f-glow { opacity: 1; }
+/* --- ёлка --- */
+.sc-tree { position: absolute; left: 6%; bottom: 22%; width: 80px; height: 140px; transition: filter .3s, opacity .3s; }
+.sc-tree .t-tier {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(#2c9a5e, #1f7a4d);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.sc-tree .t1 { top: 16px; width: 30px; height: 28px; }
+.sc-tree .t2 { top: 38px; width: 48px; height: 36px; }
+.sc-tree .t3 { top: 66px; width: 64px; height: 44px; }
+.sc-tree .t-trunk { position: absolute; left: 50%; top: 110px; width: 14px; height: 22px; margin-left: -7px; background: #5a3a20; border-radius: 2px; }
+.sc-tree .t-orn { position: absolute; width: 7px; height: 7px; border-radius: 50%; }
+.sc-tree .o1 { left: 30px; top: 46px; background: #ff5b4a; }
+.sc-tree .o2 { left: 44px; top: 56px; background: #ffd23f; }
+.sc-tree .o3 { left: 24px; top: 78px; background: #4ac3ff; }
+.sc-tree .o4 { left: 48px; top: 84px; background: #ff7fc2; }
+.sc-tree .o5 { left: 36px; top: 94px; background: #ffd23f; }
+.sc-tree .t-star {
+  position: absolute; left: 50%; top: -8px; transform: translateX(-50%);
+  font-size: 20px; line-height: 1;
+}
+.sc-tree[data-l="0"] { opacity: 0; }
+.sc-tree[data-l="1"] { opacity: 1; filter: brightness(0.7); }
+.sc-tree[data-l="1"] .t2, .sc-tree[data-l="1"] .t3, .sc-tree[data-l="1"] .t-orn, .sc-tree[data-l="1"] .t-star { display: none; }
+.sc-tree[data-l="2"] .t-star { display: none; }
+.sc-tree[data-l="3"] { filter: drop-shadow(0 0 18px rgba(255,210,63,0.5)); }
+/* --- свечи --- */
+.sc-candle { position: absolute; right: 2%; bottom: 24%; width: 70px; height: 52px; transition: opacity .3s, filter .3s; }
+.sc-candle .cnd { position: absolute; bottom: 0; width: 9px; background: #e8dcc0; border-radius: 2px; }
+.sc-candle .cnd i {
+  position: absolute; top: -9px; left: 50%; width: 7px; height: 9px; margin-left: -3.5px;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(circle at 50% 70%, #fff6c8, #ffb13f);
+  animation: flick .55s ease-in-out infinite alternate;
+}
+.sc-candle .k1 { left: 2px;  height: 24px; } .sc-candle .k1 i { animation-delay: 0s; }
+.sc-candle .k2 { left: 28px; height: 30px; } .sc-candle .k2 i { animation-delay: .2s; }
+.sc-candle .k3 { left: 54px; height: 20px; } .sc-candle .k3 i { animation-delay: .4s; }
+.sc-candle[data-l="0"] { opacity: 0; }
+.sc-candle[data-l="1"] { filter: brightness(0.6); }
+.sc-candle[data-l="1"] .k2, .sc-candle[data-l="1"] .k3 { visibility: hidden; }
+.sc-candle[data-l="3"] { filter: drop-shadow(0 0 12px rgba(255,180,63,0.6)); }
+/* --- кресло --- */
+.sc-couch { position: absolute; left: 50%; bottom: 22%; width: 130px; height: 58px; transform: translateX(-50%); transition: filter .3s, opacity .3s; }
+.sc-couch .c-stool { position: absolute; bottom: 0; left: 46px; width: 38px; height: 34px; background: #6b4a2c; border-radius: 5px; }
+.sc-couch .c-back  { position: absolute; top: 0; left: 12px; width: 106px; height: 34px; background: #7a4634; border-radius: 12px 12px 0 0; }
+.sc-couch .c-seat  { position: absolute; bottom: 0; left: 0; width: 130px; height: 24px; background: #8a5040; border-radius: 8px; }
+.sc-couch .c-arm   { position: absolute; bottom: 0; width: 16px; height: 38px; background: #6b3c2e; border-radius: 8px; }
+.sc-couch .a1 { left: 0; } .sc-couch .a2 { right: 0; }
+.sc-couch .c-pill { position: absolute; width: 20px; height: 16px; border-radius: 5px; bottom: 24px; }
+.sc-couch .p1 { left: 22px; background: #ffd23f; }
+.sc-couch .p2 { right: 22px; background: #3fa870; }
+.sc-couch[data-l="0"] { opacity: 0; }
+.sc-couch[data-l="1"] .c-back, .sc-couch[data-l="1"] .c-seat,
+.sc-couch[data-l="1"] .c-arm,  .sc-couch[data-l="1"] .c-pill { display: none; }
+.sc-couch[data-l="2"] .c-stool, .sc-couch[data-l="2"] .c-pill { display: none; }
+.sc-couch[data-l="3"] { filter: drop-shadow(0 0 12px rgba(255,210,63,0.4)); }
+.sc-couch[data-l="3"] .c-stool { display: none; }
+/* --- подарки --- */
+.sc-presents { position: absolute; left: 22%; bottom: 22%; width: 100px; height: 34px; transition: opacity .3s, filter .3s; }
+.sc-presents .pr { position: absolute; bottom: 0; border-radius: 3px; }
+.sc-presents .pr::after {
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 5px;
+  margin-left: -2.5px; background: rgba(255,255,255,0.85);
+}
+.sc-presents .pr1 { left: 0;  width: 30px; height: 24px; background: #c0392b; }
+.sc-presents .pr2 { left: 32px; width: 26px; height: 20px; background: #2e86c1; }
+.sc-presents .pr3 { left: 58px; width: 34px; height: 26px; background: #27ae60; }
+.sc-presents[data-l="0"] { opacity: 0; }
+.sc-presents[data-l="1"] .pr2, .sc-presents[data-l="1"] .pr3 { display: none; }
+.sc-presents[data-l="2"] .pr3 { display: none; }
+.sc-presents[data-l="3"] { filter: drop-shadow(0 0 12px rgba(255,210,63,0.4)); }
+.room-bonus { margin: 14px 0 4px; font-family: system-ui, sans-serif; font-size: 15px; color: #ffd23f; font-weight: 600; }
+.room-note { color: #9a92b4; font-family: system-ui, sans-serif; font-size: 13px; margin: 0 0 10px; }
+@media (max-width: 560px) {
+  .wrap { margin: 40px 10px; padding: 24px 14px 28px; }
+  h1 { font-size: 26px; }
+  #gift { font-size: 90px; }
+  .shop { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .stats { grid-template-columns: 1fr; }
+  .sc-window { width: 84px; height: 58px; }
+  .sc-fire { width: 96px; height: 78px; }
+  .sc-fire .f-box { left: 16px; right: 16px; }
+  .sc-couch { width: 104px; height: 48px; }
+  .sc-couch .c-seat { width: 104px; }
+  .sc-couch .c-back { width: 86px; }
+  .sc-tree { transform: scale(0.85); transform-origin: bottom left; left: 2%; }
+}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="garland">
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+</div>
+<div class="wrap">
+  <h1>Новогодний кликер</h1>
+  <p class="cap">✦ собери снежинки ✦</p>
+
+  <div class="head-row">
+    <div class="tabs" style="margin-bottom:0">
+      <button class="tab active" id="tabClicker">❄ Кликер</button>
+      <button class="tab" id="tabRoom">🏠 Комната</button>
+      <button class="tab" id="tabStats">📊 Статистика</button>
+    </div>
+    <button id="soundBtn" title="Звук вкл/выкл">🔊</button>
+  </div>
+
+  <!-- ВКЛАДКА КЛИКЕР -->
+  <div id="panelClicker">
+    <div id="score">❄ 0</div>
+    <div id="perSec">кликай, чтобы получить снежинки</div>
+    <div id="boostLine"></div>
+    <div id="comboLine"></div>
+    <div class="room-line" id="roomLine">Комната: +0% к доходу</div>
+
+    <div class="gift-zone">
+      <span id="gift" role="button" aria-label="Кликни по подарку">🎁</span>
+    </div>
+
+    <div class="shop">
+      <div class="item">
+        <div class="info">
+          <div class="name">🎄 Сильный палец — ур. <span id="clickLvl">1</span></div>
+          <div class="desc">База: <span id="clickBase">1</span> · с шаром: <span id="clickReal">1</span> за клик</div>
+        </div>
+        <button id="buyClick">25 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">⛄ Снеговик — <span id="helperLvl">0</span></div>
+          <div class="desc">+1 снежинка/сек каждый</div>
+        </div>
+        <button id="buyHelper">50 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🛷 Летящие сани — <span id="sleighLvl">0</span></div>
+          <div class="desc">+5 снежинок/сек каждая</div>
+        </div>
+        <button id="buySleigh">500 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">❄️ Снежный шар — <span id="ballLvl">0</span></div>
+          <div class="desc">Множитель кликов: ×<span id="ballMult">1.0</span></div>
+        </div>
+        <button id="buyBall">200 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🎄 Новогодняя ёлка — <span id="treeLvl">0</span></div>
+          <div class="desc">+10 снежинок/сек за уровень</div>
+        </div>
+        <button id="buyTree">2 000 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🎁 Сундук с подарками — <span id="chestLvl">0</span></div>
+          <div class="desc">Разовый бонус: +<span id="chestBonus">2 000</span> ❄</div>
+        </div>
+        <button id="buyChest">3 000 ❄</button>
+      </div>
+    </div>
+
+    <div class="achv-title">🏆 Достижения (<span id="achvCount">0</span>/<span id="achvTotal">13</span>)</div>
+    <div class="achvs" id="achvBox"></div>
+  </div>
+
+  <!-- ВКЛАДКА КОМНАТА -->
+  <div id="panelRoom" style="display:none">
+    <div class="scene">
+      <div class="floor"></div>
+      <div class="sc-garland" id="scGarland" data-l="0">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="sc-window" id="scWindow" data-l="0">
+        <div class="moon"></div>
+        <div class="wsnow"></div>
+        <div class="wsill"></div>
+      </div>
+      <div class="sc-tree" id="scTree" data-l="0">
+        <span class="t-star">⭐</span>
+        <div class="t-tier t1"></div>
+        <div class="t-tier t2"></div>
+        <div class="t-tier t3"></div>
+        <span class="t-orn o1"></span><span class="t-orn o2"></span>
+        <span class="t-orn o3"></span><span class="t-orn o4"></span><span class="t-orn o5"></span>
+        <div class="t-trunk"></div>
+      </div>
+      <div class="sc-presents" id="scPresents" data-l="0">
+        <div class="pr pr1"></div><div class="pr pr2"></div><div class="pr pr3"></div>
+      </div>
+      <div class="sc-fire" id="scFire" data-l="0">
+        <div class="f-glow"></div>
+        <div class="f-body"></div>
+        <div class="f-box"></div>
+        <span class="flame f1"></span><span class="flame f2"></span><span class="flame f3"></span>
+        <div class="logs"></div>
+      </div>
+      <div class="sc-candle" id="scCandle" data-l="0">
+        <span class="cnd k1"><i></i></span>
+        <span class="cnd k2"><i></i></span>
+        <span class="cnd k3"><i></i></span>
+      </div>
+      <div class="sc-couch" id="scCouch" data-l="0">
+        <div class="c-back"></div>
+        <div class="c-seat"></div>
+        <div class="c-arm a1"></div><div class="c-arm a2"></div>
+        <div class="c-pill p1"></div><div class="c-pill p2"></div>
+        <div class="c-stool"></div>
+      </div>
+    </div>
+    <div class="room-bonus" id="roomBonus">Бонус комнаты: +0% к доходу</div>
+    <p class="room-note">Каждый уровень любого предмета даёт +15% ко всему доходу</p>
+
+    <div class="shop">
+      <div class="item">
+        <div class="info">
+          <div class="name">💡 Гирлянда — ур. <span id="gLevel">0</span>/3</div>
+          <div class="desc">Лампочки на проводе над стеной</div>
+        </div>
+        <button id="buyRG">300 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🕯 Свечи — ур. <span id="sLevel">0</span>/3</div>
+          <div class="desc">Тёплый свет у стены</div>
+        </div>
+        <button id="buyRS">600 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🪟 Окно — ур. <span id="wLevel">0</span>/3</div>
+          <div class="desc">За ним ночь и метель</div>
+        </div>
+        <button id="buyRW">1 200 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🛋 Кресло — ур. <span id="cLevel">0</span>/3</div>
+          <div class="desc">Табуретка, потом кресло с подушками</div>
+        </div>
+        <button id="buyRC">2 500 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🎄 Ёлка — ур. <span id="tLevel">0</span>/3</div>
+          <div class="desc">Шарики, потом звезда на макушке</div>
+        </div>
+        <button id="buyRT">4 000 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🎁 Подарки — ур. <span id="pLevel">0</span>/3</div>
+          <div class="desc">Коробки с лентами на полу</div>
+        </div>
+        <button id="buyRP">7 000 ❄</button>
+      </div>
+      <div class="item">
+        <div class="info">
+          <div class="name">🔥 Камин — ур. <span id="fLevel">0</span>/3</div>
+          <div class="desc">Кирпичи, потом живой огонь</div>
+        </div>
+        <button id="buyRF">9 000 ❄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА СТАТИСТИКА -->
+  <div id="panelStats" style="display:none">
+    <div class="stats">
+      <div class="stat"><div class="sl">Кликов по подарку</div><div class="sv" id="stClicks">0</div></div>
+      <div class="stat"><div class="sl">Снежинок заработано</div><div class="sv" id="stEarned">0</div></div>
+      <div class="stat"><div class="sl">Снежинок потрачено</div><div class="sv" id="stSpent">0</div></div>
+      <div class="stat"><div class="sl">Время в игре</div><div class="sv" id="stTime">—</div></div>
+      <div class="stat"><div class="sl">Лучшее комбо</div><div class="sv" id="stCombo">—</div></div>
+      <div class="stat"><div class="sl">Золотых снежинок поймано</div><div class="sv" id="stGolden">0</div></div>
+      <div class="stat"><div class="sl">Уровней комнаты</div><div class="sv" id="stRoom">0 / 21</div></div>
+      <div class="stat"><div class="sl">Достижений</div><div class="sv" id="stAchv">0 / 13</div></div>
+    </div>
+  </div>
+
+  <button class="reset" id="reset">Начать заново</button>
+</div>
+
+<script>
+// ---------- снегопад ----------
+const cvs = document.getElementById('snow');
+const ctx = cvs.getContext('2d');
+let flakes = [];
+function resize() { cvs.width = window.innerWidth; cvs.height = window.innerHeight; }
+function mkFlake() {
+  return {
+    x: Math.random() * cvs.width, y: -10,
+    r: 1.4 + Math.random() * 2.2,
+    vy: 0.4 + Math.random() * 0.9,
+    vx: 0.2 + Math.random() * 0.5,
+    a: 0.3 + Math.random() * 0.6
+  };
+}
+function drawSnow() {
+  ctx.clearRect(0, 0, cvs.width, cvs.height);
+  for (const f of flakes) {
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(240,235,210,' + f.a + ')';
+    ctx.fill();
+    f.y += f.vy;
+    f.x += Math.sin(f.y / 30) * f.vx;
+    if (f.y > cvs.height + 8) { f.y = -8; f.x = Math.random() * cvs.width; }
+  }
+  requestAnimationFrame(drawSnow);
+}
+window.addEventListener('resize', resize);
+resize();
+const flakeCount = window.matchMedia('(max-width: 560px)').matches ? 45 : 90;
+for (let i = 0; i < flakeCount; i++) flakes.push(mkFlake());
+drawSnow();
+
+// ---------- звук ----------
+let audioCtx = null;
+let soundOn = true;
+function tone(freq, start, dur, vol) {
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  o.type = 'sine';
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(0.001, start);
+  g.gain.exponentialRampToValueAtTime(vol, start + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+  o.start(start); o.stop(start + dur + 0.02);
+}
+function playSound(kind) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime;
+    if (kind === 'click')      tone(880, t, 0.07, 0.06);
+    else if (kind === 'buy') { tone(523, t, 0.12, 0.1); tone(784, t + 0.09, 0.15, 0.1); }
+    else if (kind === 'ach') { tone(660, t, 0.12, 0.12); tone(880, t + 0.1, 0.12, 0.12); tone(1320, t + 0.2, 0.22, 0.12); }
+    else if (kind === 'golden') { [988, 1175, 1568, 2093].forEach((f, i) => tone(f, t + i * 0.06, 0.15, 0.1)); }
+  } catch (e) { /* звук не критичен */ }
+}
+const soundBtnEl = document.getElementById('soundBtn');
+function renderSound() { soundBtnEl.textContent = soundOn ? '🔊' : '🔇'; }
+soundBtnEl.addEventListener('click', () => {
+  soundOn = !soundOn;
+  try { localStorage.setItem('clickerSound', soundOn ? '1' : '0'); } catch (e) {}
+  renderSound();
+  if (soundOn) playSound('buy');
+});
+try { if (localStorage.getItem('clickerSound') === '0') soundOn = false; } catch (e) {}
+renderSound();
+
+// ---------- игра ----------
+function $(id) { return document.getElementById(id); }
+
+const scoreEl = $('score'), perSecEl = $('perSec'), boostLineEl = $('boostLine'), comboLineEl = $('comboLine'),
+      giftEl = $('gift'),
+      clickLvlEl = $('clickLvl'), clickBaseEl = $('clickBase'), clickRealEl = $('clickReal'),
+      helperLvlEl = $('helperLvl'), sleighLvlEl = $('sleighLvl'),
+      ballLvlEl = $('ballLvl'), ballMultEl = $('ballMult'),
+      treeLvlEl = $('treeLvl'), chestLvlEl = $('chestLvl'), chestBonusEl = $('chestBonus'),
+      buyClick = $('buyClick'), buyHelper = $('buyHelper'), buySleigh = $('buySleigh'),
+      buyBall = $('buyBall'), buyTree = $('buyTree'), buyChest = $('buyChest'),
+      resetBtn = $('reset'),
+      roomLineEl = $('roomLine'),
+      scGarland = $('scGarland'), scWindow = $('scWindow'), scTree = $('scTree'),
+      scPresents = $('scPresents'), scFire = $('scFire'), scCandle = $('scCandle'), scCouch = $('scCouch'),
+      roomBonusEl = $('roomBonus'),
+      gLevelEl = $('gLevel'), wLevelEl = $('wLevel'), tLevelEl = $('tLevel'), fLevelEl = $('fLevel'),
+      sLevelEl = $('sLevel'), cLevelEl = $('cLevel'), pLevelEl = $('pLevel'),
+      buyRG = $('buyRG'), buyRW = $('buyRW'), buyRT = $('buyRT'), buyRF = $('buyRF'),
+      buyRS = $('buyRS'), buyRC = $('buyRC'), buyRP = $('buyRP'),
+      tabClicker = $('tabClicker'), tabRoom = $('tabRoom'), tabStats = $('tabStats'),
+      panelClicker = $('panelClicker'), panelRoom = $('panelRoom'), panelStats = $('panelStats'),
+      achvBoxEl = $('achvBox'), achvCountEl = $('achvCount'),
+      stClicks = $('stClicks'), stEarned = $('stEarned'), stSpent = $('stSpent'),
+      stTime = $('stTime'), stCombo = $('stCombo'), stGolden = $('stGolden'),
+      stRoom = $('stRoom'), stAchv = $('stAchv');
+
+// состояние игры
+let score = 0, clickLevel = 1, helpers = 0, sleighs = 0, ball = 0, tree = 0, chest = 0;
+let clicks = 0, goldenCaught = 0, boostUntil = 0;
+let totalEarned = 0, totalSpent = 0, played = 0; // сек
+let combo = 0, lastClick = 0, comboUntil = 0, bestCombo = 0;
+let unlocked = {};
+let room = { g: 0, w: 0, t: 0, f: 0, s: 0, c: 0, p: 0 };
+
+const CHEST_BONUS = [2000, 10000, 50000];
+const CHEST_COST  = [3000, 25000, 150000];
+const ROOM_MAX = 3;
+const ROOM_ITEMS = {
+  g: { prices: [300, 900, 2700],      btn: buyRG, lvlEl: gLevelEl },
+  s: { prices: [600, 1800, 5400],     btn: buyRS, lvlEl: sLevelEl },
+  w: { prices: [1200, 3600, 10800],   btn: buyRW, lvlEl: wLevelEl },
+  c: { prices: [2500, 7500, 22500],   btn: buyRC, lvlEl: cLevelEl },
+  t: { prices: [4000, 12000, 36000],  btn: buyRT, lvlEl: tLevelEl },
+  p: { prices: [7000, 21000, 63000],  btn: buyRP, lvlEl: pLevelEl },
+  f: { prices: [9000, 27000, 80000],  btn: buyRF, lvlEl: fLevelEl }
+};
+const ROOM_TOTAL = Object.keys(ROOM_ITEMS).length * ROOM_MAX; // 21
+
+// ---------- достижения ----------
+const ACHIEVEMENTS = [
+  { id: 'click1',    name: 'Первый шаг',        desc: 'Сделать первый клик' },
+  { id: 'click100',  name: 'Разминка',          desc: '100 кликов' },
+  { id: 'click1000', name: 'Мозоль на пальце',  desc: '1 000 кликов' },
+  { id: 'helper1',   name: 'Помощник',          desc: 'Купить первого снеговика' },
+  { id: 'sleigh1',   name: 'Скорость!',         desc: 'Купить первые сани' },
+  { id: 'ball1',     name: 'Магия',             desc: 'Купить снежный шар' },
+  { id: 'tree1',     name: 'Праздник пришёл',   desc: 'Купить ёлку' },
+  { id: 'chest1',    name: 'Вскрыл сундук',     desc: 'Открыть сундук с подарками' },
+  { id: 'score10k',  name: 'Богач',             desc: 'Накопить 10 000 снежинок' },
+  { id: 'score1m',   name: 'Миллионер',         desc: 'Накопить 1 000 000 снежинок' },
+  { id: 'room12',    name: 'Уютно',             desc: '12 уровней комнаты' },
+  { id: 'room21',    name: 'Новогодняя сказка', desc: 'Полностью обставить комнату (21 уровень)' },
+  { id: 'golden1',   name: 'Золотая ловкость',  desc: 'Поймать золотую снежинку' }
+];
+$('achvTotal').textContent = ACHIEVEMENTS.length;
+
+function achState() {
+  return {
+    s: Math.floor(score), clicks,
+    h: helpers, sl: sleighs, b: ball, t: tree, ch: chest,
+    roomLv: roomLevels(), golden: goldenCaught
+  };
+}
+function checkAchievements() {
+  const st = achState();
+  for (const a of ACHIEVEMENTS) {
+    let ok = false;
+    switch (a.id) {
+      case 'click1':    ok = st.clicks >= 1; break;
+      case 'click100':  ok = st.clicks >= 100; break;
+      case 'click1000': ok = st.clicks >= 1000; break;
+      case 'helper1':   ok = st.h >= 1; break;
+      case 'sleigh1':   ok = st.sl >= 1; break;
+      case 'ball1':     ok = st.b >= 1; break;
+      case 'tree1':     ok = st.t >= 1; break;
+      case 'chest1':    ok = st.ch >= 1; break;
+      case 'score10k':  ok = st.s >= 10000; break;
+      case 'score1m':   ok = st.s >= 1e6; break;
+      case 'room12':    ok = st.roomLv >= 12; break;
+      case 'room21':    ok = st.roomLv >= 21; break;
+      case 'golden1':   ok = st.golden >= 1; break;
+    }
+    if (ok && !unlocked[a.id]) {
+      unlocked[a.id] = true;
+      showToast('🏆 Достижение: ' + a.name);
+      playSound('ach');
+      renderAchievements();
+      save();
+    }
+  }
+}
+function renderAchievements() {
+  let done = 0;
+  achvBoxEl.innerHTML = '';
+  for (const a of ACHIEVEMENTS) {
+    const div = document.createElement('div');
+    div.className = 'achv' + (unlocked[a.id] ? ' done' : ' locked');
+    div.innerHTML = '<div class="an">' + (unlocked[a.id] ? '✅ ' : '🔒 ') + a.name + '</div><div class="ad">' + a.desc + '</div>';
+    if (unlocked[a.id]) done++;
+    achvBoxEl.appendChild(div);
+  }
+  achvCountEl.textContent = done;
+}
+
+// ---------- тост ----------
+function showToast(text) {
+  const old = document.querySelector('.toast');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = text;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+// ---------- золотая снежинка ----------
+let goldenTimer = null;
+function scheduleGolden() {
+  clearTimeout(goldenTimer);
+  goldenTimer = setTimeout(spawnGolden, 40000 + Math.random() * 50000);
+}
+function spawnGolden() {
+  const el = document.createElement('span');
+  el.className = 'golden';
+  el.textContent = '🌟';
+  el.style.top = (70 + Math.random() * Math.max(100, window.innerHeight - 260)) + 'px';
+  let caught = false;
+  el.addEventListener('click', () => {
+    if (caught) return;
+    caught = true;
+    boostUntil = Date.now() + 30000;
+    goldenCaught++;
+    showToast('✨ Золотая снежинка: ×2 к доходу на 30 секунд!');
+    playSound('golden');
+    el.remove();
+    scheduleGolden();
+    render(); save(); checkAchievements();
+  });
+  el.addEventListener('animationend', () => {
+    el.remove();
+    if (!caught) scheduleGolden();
+  });
+  document.body.appendChild(el);
+}
+function boostActive() { return boostUntil > Date.now(); }
+function boostMult() { return boostActive() ? 2 : 1; }
+
+// ---------- комбо ----------
+const COMBO_WINDOW = 1500;
+function comboMult() { return Math.min(1 + combo * 0.1, 3); }
+function comboAlive() { return combo > 0 && comboUntil > Date.now(); }
+
+// ---------- математика ----------
+function plural(n, w1, w2, w5) {
+  const d10 = n % 10, d100 = n % 100;
+  if (d10 === 1 && d100 !== 11) return w1;
+  if (d10 >= 2 && d10 <= 4 && (d100 < 12 || d100 > 14)) return w2;
+  return w5;
+}
+function fmt(n) {
+  const s = Math.floor(n);
+  if (s >= 1e6) return (s / 1e6).toFixed(1) + ' млн';
+  if (s >= 1e4) return Math.floor(s / 1e3) + ' тыс.';
+  return s.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+function fmtTime(sec) {
+  sec = Math.floor(sec);
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  if (h > 0) return h + ' ч ' + m + ' мин';
+  if (m > 0) return m + ' мин ' + s + ' сек';
+  return s + ' сек';
+}
+function cost(base, n) { return Math.floor(base * Math.pow(1.6, n)); }
+function roomLevels() { return room.g + room.w + room.t + room.f + room.s + room.c + room.p; }
+function roomMult() { return 1 + 0.15 * roomLevels(); }
+function roomMultPct() { return Math.round((roomMult() - 1) * 100); }
+function realClickPower() { return clickLevel * (1 + ball * 0.5) * roomMult() * boostMult() * comboMult(); }
+function totalPerSec() { return (helpers * 1 + sleighs * 5 + tree * 10) * roomMult() * boostMult(); }
+
+function render() {
+  clickLvlEl.textContent = clickLevel;
+  clickBaseEl.textContent = clickLevel;
+  ballLvlEl.textContent = ball;
+  ballMultEl.textContent = (1 + ball * 0.5).toFixed(1);
+  clickRealEl.textContent = fmt(realClickPower());
+  helperLvlEl.textContent = helpers;
+  sleighLvlEl.textContent = sleighs;
+  treeLvlEl.textContent = tree;
+  chestLvlEl.textContent = chest;
+
+  buyClick.textContent = fmt(cost(25, clickLevel - 1)) + ' ❄';
+  buyHelper.textContent = fmt(cost(50, helpers)) + ' ❄';
+  buySleigh.textContent = fmt(cost(500, sleighs)) + ' ❄';
+  buyBall.textContent = fmt(cost(200, ball)) + ' ❄';
+  buyTree.textContent = fmt(cost(2000, tree)) + ' ❄';
+
+  if (chest < CHEST_COST.length) {
+    chestBonusEl.textContent = fmt(CHEST_BONUS[chest]);
+    buyChest.textContent = fmt(CHEST_COST[chest]) + ' ❄';
+    buyChest.classList.remove('maxed');
+    buyChest.disabled = score < CHEST_COST[chest];
+  } else {
+    chestBonusEl.textContent = 'макс.';
+    buyChest.textContent = 'макс.';
+    buyChest.classList.add('maxed');
+    buyChest.disabled = true;
+  }
+
+  buyClick.disabled = score < cost(25, clickLevel - 1);
+  buyHelper.disabled = score < cost(50, helpers);
+  buySleigh.disabled = score < cost(500, sleighs);
+  buyBall.disabled = score < cost(200, ball);
+  buyTree.disabled = score < cost(2000, tree);
+
+  scoreEl.textContent = '❄ ' + fmt(score);
+  const ps = totalPerSec();
+  perSecEl.textContent = ps > 0
+    ? fmt(ps) + ' ' + plural(Math.round(ps), 'снежинка', 'снежинки', 'снежинок') + ' в секунду'
+    : 'кликай, чтобы получить снежинки';
+
+  if (boostActive()) {
+    boostLineEl.style.display = '';
+    boostLineEl.textContent = '✨ ×2 к доходу: ещё ' + Math.ceil((boostUntil - Date.now()) / 1000) + ' сек';
+  } else {
+    boostLineEl.style.display = 'none';
+  }
+
+  if (comboAlive()) {
+    comboLineEl.style.display = '';
+    comboLineEl.textContent = '⚡ Комбо ×' + comboMult().toFixed(1) + ' — ещё ' + Math.ceil((comboUntil - Date.now()) / 1000) + ' сек';
+  } else {
+    comboLineEl.style.display = 'none';
+  }
+
+  roomLineEl.textContent = 'Комната: +' + roomMultPct() + '% к доходу';
+}
+
+function renderStats() {
+  stClicks.textContent = fmt(clicks);
+  stEarned.textContent = fmt(totalEarned);
+  stSpent.textContent = fmt(totalSpent);
+  stTime.textContent = fmtTime(played);
+  stCombo.textContent = bestCombo >= 5 ? '×' + Math.min(1 + bestCombo * 0.1, 3).toFixed(1) + ' (' + bestCombo + ' кликов)' : '—';
+  stGolden.textContent = goldenCaught;
+  stRoom.textContent = roomLevels() + ' / ' + ROOM_TOTAL;
+  let done = 0;
+  for (const a of ACHIEVEMENTS) if (unlocked[a.id]) done++;
+  stAchv.textContent = done + ' / ' + ACHIEVEMENTS.length;
+}
+
+// сцена обновляется через data-l: CSS сам решает, что показать на каждом уровне
+function renderRoom() {
+  scGarland.dataset.l  = room.g;
+  scWindow.dataset.l   = room.w;
+  scTree.dataset.l     = room.t;
+  scFire.dataset.l     = room.f;
+  scCandle.dataset.l   = room.s;
+  scCouch.dataset.l    = room.c;
+  scPresents.dataset.l = room.p;
+
+  for (const key in ROOM_ITEMS) {
+    const it = ROOM_ITEMS[key];
+    const lvl = room[key];
+    it.lvlEl.textContent = lvl;
+    if (lvl >= ROOM_MAX) {
+      it.btn.textContent = 'макс.';
+      it.btn.disabled = true;
+      it.btn.classList.add('maxed');
+    } else {
+      it.btn.textContent = fmt(it.prices[lvl]) + ' ❄';
+      it.btn.disabled = score < it.prices[lvl];
+      it.btn.classList.remove('maxed');
+    }
+  }
+
+  roomBonusEl.textContent = 'Бонус комнаты: +' + roomMultPct() + '% к доходу (уровней: ' + roomLevels() + ' из ' + ROOM_TOTAL + ')';
+}
+
+// ---------- сохранение ----------
+function save() {
+  try {
+    localStorage.setItem('clickerSave', JSON.stringify({
+      s: Math.floor(score), c: clickLevel, h: helpers, sl: sleighs,
+      b: ball, t: tree, ch: chest,
+      r: room, k: clicks, gc: goldenCaught, un: unlocked,
+      te: Math.floor(totalEarned), ts: Math.floor(totalSpent),
+      pt: Math.floor(played), bc: bestCombo
+    }));
+  } catch (e) {}
+}
+function load() {
+  try {
+    const raw = localStorage.getItem('clickerSave');
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (typeof d.s === 'number') score = d.s;
+    if (typeof d.c === 'number' && d.c >= 1) clickLevel = d.c;
+    if (typeof d.h === 'number') helpers = d.h;
+    if (typeof d.sl === 'number') sleighs = d.sl;
+    if (typeof d.b === 'number') ball = d.b;
+    if (typeof d.t === 'number') tree = d.t;
+    if (typeof d.ch === 'number') chest = d.ch;
+    if (d.r && typeof d.r === 'object') {
+      for (const k of Object.keys(room)) {
+        if (typeof d.r[k] === 'number') room[k] = Math.min(ROOM_MAX, Math.max(0, d.r[k]));
+      }
+    }
+    if (typeof d.k === 'number') clicks = d.k;
+    if (typeof d.gc === 'number') goldenCaught = d.gc;
+    if (d.un && typeof d.un === 'object') unlocked = d.un;
+    if (typeof d.te === 'number') totalEarned = d.te;
+    if (typeof d.ts === 'number') totalSpent = d.ts;
+    if (typeof d.pt === 'number') played = d.pt;
+    if (typeof d.bc === 'number') bestCombo = d.bc;
+  } catch (e) {}
+}
+
+// ---------- эффекты ----------
+function popFly(text, x, y, color) {
+  const el = document.createElement('span');
+  el.className = 'fly';
+  el.style.color = color;
+  el.style.textShadow = '0 0 12px ' + color;
+  el.textContent = text;
+  el.style.left = x + 'px';
+  el.style.top = y + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+
+function clickGift(e) {
+  const now = Date.now();
+  if (now - lastClick <= COMBO_WINDOW) {
+    combo++;
+    comboUntil = now + COMBO_WINDOW;
+    if (combo > bestCombo) bestCombo = combo;
+  } else {
+    combo = 1;
+    comboUntil = now + COMBO_WINDOW;
+  }
+  lastClick = now;
+
+  const p = realClickPower();
+  score += p;
+  totalEarned += p;
+  clicks++;
+  const r = giftEl.getBoundingClientRect();
+  const x = (e && e.clientX) ? e.clientX : r.left + r.width / 2;
+  const y = (e && e.clientY) ? e.clientY : r.top;
+  popFly('+' + fmt(p), x - 10, y, comboMult() > 1.5 ? '#ff7fc2' : '#7fd8ff');
+  playSound('click');
+  render(); save(); checkAchievements();
+}
+giftEl.addEventListener('click', clickGift);
+giftEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') clickGift(e); });
+
+// ---------- покупки ----------
+function buy(base, count, apply) {
+  const c = cost(base, count);
+  if (score < c) return;
+  score -= c;
+  totalSpent += c;
+  apply();
+  playSound('buy');
+  render(); save(); checkAchievements();
+}
+buyClick.addEventListener('click', () => buy(25, clickLevel - 1, () => clickLevel++));
+buyHelper.addEventListener('click', () => buy(50, helpers, () => helpers++));
+buySleigh.addEventListener('click', () => buy(500, sleighs, () => sleighs++));
+buyBall.addEventListener('click', () => buy(200, ball, () => ball++));
+buyTree.addEventListener('click', () => buy(2000, tree, () => tree++));
+buyChest.addEventListener('click', () => {
+  if (chest >= CHEST_COST.length) return;
+  const c = CHEST_COST[chest];
+  if (score < c) return;
+  score -= c;
+  totalSpent += c;
+  score += CHEST_BONUS[chest];
+  totalEarned += CHEST_BONUS[chest];
+  popFly('+' + fmt(CHEST_BONUS[chest]) + ' 🎁', giftEl.getBoundingClientRect().left + 30, giftEl.getBoundingClientRect().top + 30, '#ff5b4a');
+  chest++;
+  playSound('buy');
+  render(); save(); checkAchievements();
+});
+for (const key in ROOM_ITEMS) {
+  ROOM_ITEMS[key].btn.addEventListener('click', () => {
+    const lvl = room[key];
+    if (lvl >= ROOM_MAX) return;
+    const c = ROOM_ITEMS[key].prices[lvl];
+    if (score < c) return;
+    score -= c;
+    totalSpent += c;
+    room[key]++;
+    popFly('+' + roomMultPct() + '% дохода 🏠', giftEl.getBoundingClientRect().left + 30, giftEl.getBoundingClientRect().top + 30, '#ffd23f');
+    playSound('buy');
+    render(); renderRoom(); save(); checkAchievements();
+  });
+}
+
+// ---------- вкладки ----------
+function showTab(which) {
+  tabClicker.classList.toggle('active', which === 'clicker');
+  tabRoom.classList.toggle('active', which === 'room');
+  tabStats.classList.toggle('active', which === 'stats');
+  panelClicker.style.display = which === 'clicker' ? '' : 'none';
+  panelRoom.style.display = which === 'room' ? '' : 'none';
+  panelStats.style.display = which === 'stats' ? '' : 'none';
+  if (which === 'room') renderRoom();
+  if (which === 'stats') renderStats();
+}
+tabClicker.addEventListener('click', () => showTab('clicker'));
+tabRoom.addEventListener('click', () => showTab('room'));
+tabStats.addEventListener('click', () => showTab('stats'));
+
+// ---------- сброс ----------
+resetBtn.addEventListener('click', () => {
+  if (!confirm('Точно начать заново? Весь прогресс исчезнет.')) return;
+  score = 0; clickLevel = 1; helpers = 0; sleighs = 0; ball = 0; tree = 0; chest = 0;
+  clicks = 0; goldenCaught = 0; boostUntil = 0; unlocked = {};
+  totalEarned = 0; totalSpent = 0; played = 0;
+  combo = 0; lastClick = 0; comboUntil = 0; bestCombo = 0;
+  room = { g: 0, w: 0, t: 0, f: 0, s: 0, c: 0, p: 0 };
+  try { localStorage.removeItem('clickerSave'); } catch (e) {}
+  render(); renderRoom(); renderAchievements(); renderStats();
+});
+
+// ---------- пассивный доход ----------
+setInterval(() => {
+  const ps = totalPerSec();
+  played += 0.1;
+  if (ps > 0) {
+    score += ps / 10;
+    totalEarned += ps / 10;
+    render(); renderRoom();
+    if (Math.floor(score) % 100 === 0) save();
+  }
+  if (boostActive() || comboAlive()) render();
+  if (comboAlive() === false && combo > 0) { combo = 0; }
+  if (!panelStats.style.display) renderStats();
+}, 100);
+window.addEventListener('beforeunload', save);
+
+load();
+render();
+renderRoom();
+renderAchievements();
+renderStats();
+scheduleGolden();
+</script>
+</body>
+</html>
